@@ -1,0 +1,57 @@
+======================================================================
+INICIANDO BACKTESTER HISTORICO - MODO TIBURON
+======================================================================
+Se encontraron 23 partidos finalizados en la BD local.
+
+--- Cazando en: Portuguesa vs Avai (ID: 1529480) ---
+ [X] La API borró (o no guardó) el mercado 'Player Shots' al finalizar el partido.
+
+--- Cazando en: Atalanta vs Bayern München (ID: 1528324) ---
+ [!] Se evaluaron 0 jugadores, pero no hubo valor (+EV > 10%) en este partido.
+
+--- Cazando en: Atletico Madrid vs Tottenham (ID: 1528323) ---
+ [!] Se evaluaron 0 jugadores, pero no hubo valor (+EV > 10%) en este partido.
+
+--- Cazando en: Galatasaray vs Liverpool (ID: 1528321) ---
+ [!] Se evaluaron 0 jugadores, pero no hubo valor (+EV > 10%) en este partido.
+
+--- Cazando en: Newcastle vs Barcelona (ID: 1528319) ---
+ [!] Se evaluaron 0 jugadores, pero no hubo valor (+EV > 10%) en este partido.
+
+--- Cazando en: Ponte Preta vs Guarany de Bagé (ID: 1528145) ---
+ [X] La API borró (o no guardó) el mercado 'Player Shots' al finalizar el partido.
+
+--- Cazando en: Joinville vs São Bernardo (ID: 1528141) ---
+ [X] La API borró (o no guardó) el mercado 'Player Shots' al finalizar el partido.
+
+--- Cazando en: Botafogo vs Barcelona SC (ID: 1527881) ---
+ [!] Se evaluaron 0 jugadores, pero no hubo valor (+EV > 10%) en este partido.
+
+--- Cazando en: Real Cartagena vs Internacional Palmira (ID: 1511897) ---
+ [X] La API borró (o no guardó) el mercado 'Player Shots' al finalizar el partido.
+
+--- Cazando en: Real Santander vs Popayan (ID: 1511896) ---
+ [X] La API borró (o no guardó) el mercado 'Player Shots' al finalizar el partido.
+
+--- Cazando en: Bucaramanga vs Deportivo Pereira (ID: 1506018) ---
+ [X] La API borró (o no guardó) el mercado 'Player Shots' al finalizar el partido.
+
+--- Cazando en: Junior vs Atletico Nacional (ID: 1505956) ---
+ [X] La API borró (o no guardó) el mercado 'Player Shots' al finalizar el partido.
+
+--- Cazando en: Mirassol vs Santos (ID: 1492156) ---
+ [!] Se evaluaron 0 jugadores, pero no hubo valor (+EV > 10%) en este partido.
+
+--- Cazando en: Tigre vs Velez Sarsfield (ID: 1491967) ---
+ [!] Se evaluaron 0 jugadores, pero no hubo valor (+EV > 10%) en este partido.
+
+--- Cazando en: Sarmiento Junin vs Racing Club (ID: 1491965) ---
+ [!] Se evaluaron 0 jugadores, pero no hubo valor (+EV > 10%) en este partido.
+
+======================================================================
+REPORTE FINAL DEL SIMULADOR TIBURON
+ * Partidos con datos históricos compatibles: 0
+ * Jugadores analizados con matematicas Poisson: 0
+ * Cuotas de Oro que dejamos escapar: 0
+ * Posible ganancia teorica (Si siempre hubiera acertado): +0.0 Unidades
+======================================================================

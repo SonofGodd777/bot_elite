@@ -1,0 +1,107 @@
+Anytime Goal Scorer
+Asian Handicap
+Asian Handicap First Half
+Away Anytime Goal Scorer
+Away Corners Over/Under
+Away First Goal Scorer
+Away Goal Method Header
+Away Highest Scoring Half
+Away Last Goal Scorer
+Away Odd/Even
+Away Player Assists
+Away Player Shots
+Away Player Shots On Target Total
+Away Player Shots Total
+Away Team Exact Goals Number
+Away Team Total Cards
+Both Teams Score
+Both Teams Score - First Half
+Both Teams To Score - Second Half
+Cards Asian Handicap
+Cards European Handicap
+Cards Over/Under
+Cards over/under between 0 and 10 m
+Clean Sheet - Away
+Clean Sheet - Home
+Corners Asian Handicap
+Corners Over Under
+Corners Race To
+Corners. European Handicap
+Corners. Total (Range)
+Corners. total between 0 and 10m
+Correct Score - First Half
+Double Chance
+Double Chance - First Half
+Exact Goals Number
+Exact Goals Number - First Half
+Exact Score
+First 10 min Winner
+First Card Received (3 way)
+First Goal Method
+First Goal Scorer
+First Half Winner
+Goal Line
+Goal Line (1st Half)
+Goal Method Outside the Box
+Goalkeeper Saves
+Goals Over/Under
+Goals Over/Under - Second Half
+Goals Over/Under First Half
+HT/FT Double
+Handicap Result
+Handicap Result - First Half
+Highest Scoring Half
+Home Anytime Goal Scorer
+Home Corners Over/Under
+Home First Goal Scorer
+Home Goal Method Header
+Home Highest Scoring Half
+Home Last Goal Scorer
+Home Odd/Even
+Home Player Shots
+Home Player Shots On Target Total
+Home Team Exact Goals Number
+Home Team Total Cards
+Home/Away
+Last Goal Scorer
+Match Winner
+Multicorners
+Odd/Even
+Odd/Even - First Half
+Odd/Even - Second Half
+Offsides Away Total
+Offsides Home Total
+Offsides Total
+Own Goal
+Player Assists
+Player Fouls Committed
+Player Points
+Player Shots On Target
+Player Singles
+Player Triples
+RTG_H1
+Result/Total Goals
+Results/Both Teams Score
+Second Half Exact Goals Number
+Second Half Winner
+ShotOnTarget 1x2
+Shots.1x2
+Team To Score First
+Team To Score Last
+To Miss A Penalty
+To Qualify
+To Score A Penalty
+To Score In Both Halves By Teams
+To Win Either Half
+To Win From Behind
+Total - Away
+Total - Home
+Total Corners (1st Half)
+Total Corners (3 way)
+Total Goals/Both Teams To Score
+Total ShotOnGoal
+Total Shots
+Total Tackles
+Win Both Halves
+Win To Nil
+Winning Margin

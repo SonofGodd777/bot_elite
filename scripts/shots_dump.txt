@@ -1,0 +1,1848 @@
+{
+  "id": 240,
+  "name": "Home Player Shots",
+  "values": [
+    {
+      "value": "Dan Burn - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Valentino Livramento - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Malick Thiaw - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Leo Shahar - 0.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Leo Shahar - 1.5",
+      "odd": "4.00"
+    },
+    {
+      "value": "Leo Shahar - 2.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Leo Shahar - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Sandro Tonali - 0.5",
+      "odd": "1.33"
+    },
+    {
+      "value": "Sandro Tonali - 1.5",
+      "odd": "2.38"
+    },
+    {
+      "value": "Sandro Tonali - 2.5",
+      "odd": "5.50"
+    },
+    {
+      "value": "Sandro Tonali - 3.5",
+      "odd": "13.00"
+    },
+    {
+      "value": "Anthony Gordon - 0.5",
+      "odd": "1.07"
+    },
+    {
+      "value": "Anthony Gordon - 1.5",
+      "odd": "1.36"
+    },
+    {
+      "value": "Anthony Gordon - 2.5",
+      "odd": "2.00"
+    },
+    {
+      "value": "Anthony Gordon - 3.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Anthony Gordon - 4.5",
+      "odd": "6.50"
+    },
+    {
+      "value": "Anthony Gordon - 5.5",
+      "odd": "13.00"
+    },
+    {
+      "value": "Alex Murphy - 0.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Alex Murphy - 1.5",
+      "odd": "4.00"
+    },
+    {
+      "value": "Alex Murphy - 2.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Seung-Soo Park - 0.5",
+      "odd": "1.18"
+    },
+    {
+      "value": "Seung-Soo Park - 1.5",
+      "odd": "1.80"
+    },
+    {
+      "value": "Seung-Soo Park - 2.5",
+      "odd": "3.40"
+    },
+    {
+      "value": "Seung-Soo Park - 3.5",
+      "odd": "7.00"
+    },
+    {
+      "value": "Seung-Soo Park - 4.5",
+      "odd": "15.00"
+    },
+    {
+      "value": "Alex Murphy - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Jacob Ramsey - 0.5",
+      "odd": "1.25"
+    },
+    {
+      "value": "Jacob Ramsey - 1.5",
+      "odd": "2.10"
+    },
+    {
+      "value": "Jacob Ramsey - 2.5",
+      "odd": "4.33"
+    },
+    {
+      "value": "Jacob Ramsey - 3.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Dan Burn - 0.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Joelinton - 0.5",
+      "odd": "1.25"
+    },
+    {
+      "value": "Harvey Barnes - 0.5",
+      "odd": "1.06"
+    },
+    {
+      "value": "Jacob Murphy - 0.5",
+      "odd": "1.12"
+    },
+    {
+      "value": "Kieran Trippier - 0.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Lewis Hall - 0.5",
+      "odd": "1.50"
+    },
+    {
+      "value": "Valentino Livramento - 0.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Dan Burn - 1.5",
+      "odd": "4.00"
+    },
+    {
+      "value": "Joelinton - 1.5",
+      "odd": "2.10"
+    },
+    {
+      "value": "Harvey Barnes - 1.5",
+      "odd": "1.33"
+    },
+    {
+      "value": "Jacob Murphy - 1.5",
+      "odd": "1.57"
+    },
+    {
+      "value": "Kieran Trippier - 1.5",
+      "odd": "4.00"
+    },
+    {
+      "value": "Lewis Hall - 1.5",
+      "odd": "3.25"
+    },
+    {
+      "value": "Valentino Livramento - 1.5",
+      "odd": "4.00"
+    },
+    {
+      "value": "Dan Burn - 2.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Joelinton - 2.5",
+      "odd": "4.33"
+    },
+    {
+      "value": "Harvey Barnes - 2.5",
+      "odd": "1.91"
+    },
+    {
+      "value": "Jacob Murphy - 2.5",
+      "odd": "2.62"
+    },
+    {
+      "value": "Kieran Trippier - 2.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Lewis Hall - 2.5",
+      "odd": "8.00"
+    },
+    {
+      "value": "Valentino Livramento - 2.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Joelinton - 3.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Harvey Barnes - 3.5",
+      "odd": "3.40"
+    },
+    {
+      "value": "Jacob Murphy - 3.5",
+      "odd": "5.00"
+    },
+    {
+      "value": "Lewis Hall - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Joelinton - 4.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Harvey Barnes - 4.5",
+      "odd": "6.00"
+    },
+    {
+      "value": "Jacob Murphy - 4.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Harvey Barnes - 5.5",
+      "odd": "13.00"
+    },
+    {
+      "value": "Jacob Murphy - 5.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Anthony Gordon - 6.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Harvey Barnes - 6.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Anthony Elanga - 1.5",
+      "odd": "1.53"
+    },
+    {
+      "value": "Anthony Elanga - 0.5",
+      "odd": "1.11"
+    },
+    {
+      "value": "Anthony Elanga - 2.5",
+      "odd": "2.50"
+    },
+    {
+      "value": "Anthony Elanga - 3.5",
+      "odd": "4.50"
+    },
+    {
+      "value": "Anthony Elanga - 4.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Adedamola Alabi - 1.5",
+      "odd": "2.38"
+    },
+    {
+      "value": "Adedamola Alabi - 0.5",
+      "odd": "1.33"
+    },
+    {
+      "value": "Adedamola Alabi - 2.5",
+      "odd": "5.00"
+    },
+    {
+      "value": "Adedamola Alabi - 3.5",
+      "odd": "13.00"
+    },
+    {
+      "value": "Adedamola Alabi - 4.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Jacob Ramsey - 4.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Yoane Wissa - 0.5",
+      "odd": "1.03"
+    },
+    {
+      "value": "Yoane Wissa - 1.5",
+      "odd": "1.20"
+    },
+    {
+      "value": "Yoane Wissa - 2.5",
+      "odd": "1.57"
+    },
+    {
+      "value": "Yoane Wissa - 3.5",
+      "odd": "2.38"
+    },
+    {
+      "value": "Yoane Wissa - 4.5",
+      "odd": "4.00"
+    },
+    {
+      "value": "Yoane Wissa - 5.5",
+      "odd": "8.00"
+    },
+    {
+      "value": "Yoane Wissa - 6.5",
+      "odd": "15.00"
+    },
+    {
+      "value": "Anthony Elanga - 5.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Emil Krafth - 0.5",
+      "odd": "2.00"
+    },
+    {
+      "value": "Joe Willock - 0.5",
+      "odd": "1.33"
+    },
+    {
+      "value": "Lewis Miley - 0.5",
+      "odd": "1.40"
+    },
+    {
+      "value": "William Osula - 0.5",
+      "odd": "1.08"
+    },
+    {
+      "value": "Emil Krafth - 1.5",
+      "odd": "5.50"
+    },
+    {
+      "value": "Joe Willock - 1.5",
+      "odd": "2.38"
+    },
+    {
+      "value": "Lewis Miley - 1.5",
+      "odd": "2.62"
+    },
+    {
+      "value": "William Osula - 1.5",
+      "odd": "1.40"
+    },
+    {
+      "value": "Joe Willock - 2.5",
+      "odd": "5.50"
+    },
+    {
+      "value": "Lewis Miley - 2.5",
+      "odd": "6.00"
+    },
+    {
+      "value": "William Osula - 2.5",
+      "odd": "2.10"
+    },
+    {
+      "value": "Joe Willock - 3.5",
+      "odd": "13.00"
+    },
+    {
+      "value": "William Osula - 3.5",
+      "odd": "3.75"
+    },
+    {
+      "value": "William Osula - 4.5",
+      "odd": "7.00"
+    },
+    {
+      "value": "William Osula - 5.5",
+      "odd": "15.00"
+    },
+    {
+      "value": "Emil Krafth - 2.5",
+      "odd": "17.00"
+    },
+    {
+      "value": "Malick Thiaw - 0.5",
+      "odd": "1.50"
+    },
+    {
+      "value": "Malick Thiaw - 1.5",
+      "odd": "3.25"
+    },
+    {
+      "value": "Yoane Wissa - 7.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Lewis Miley - 3.5",
+      "odd": "15.00"
+    },
+    {
+      "value": "William Osula - 6.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Nick Woltemade - 0.5",
+      "odd": "1.03"
+    },
+    {
+      "value": "Nick Woltemade - 1.5",
+      "odd": "1.20"
+    },
+    {
+      "value": "Nick Woltemade - 2.5",
+      "odd": "1.57"
+    },
+    {
+      "value": "Nick Woltemade - 3.5",
+      "odd": "2.38"
+    },
+    {
+      "value": "Nick Woltemade - 4.5",
+      "odd": "4.00"
+    },
+    {
+      "value": "Nick Woltemade - 5.5",
+      "odd": "8.00"
+    },
+    {
+      "value": "Nick Woltemade - 6.5",
+      "odd": "15.00"
+    },
+    {
+      "value": "Malick Thiaw - 2.5",
+      "odd": "8.00"
+    },
+    {
+      "value": "Nick Woltemade - 7.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Sven Botman - 0.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Sven Botman - 1.5",
+      "odd": "4.00"
+    },
+    {
+      "value": "Sven Botman - 2.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Sven Botman - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Kieran Trippier - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Sean Neave - 0.5",
+      "odd": "1.04"
+    },
+    {
+      "value": "Sean Neave - 1.5",
+      "odd": "1.25"
+    },
+    {
+      "value": "Sean Neave - 2.5",
+      "odd": "1.73"
+    },
+    {
+      "value": "Sean Neave - 3.5",
+      "odd": "2.62"
+    },
+    {
+      "value": "Sean Neave - 4.5",
+      "odd": "4.50"
+    },
+    {
+      "value": "Sean Neave - 5.5",
+      "odd": "9.00"
+    },
+    {
+      "value": "Sean Neave - 6.5",
+      "odd": "17.00"
+    }
+  ]
+}
+{
+  "id": 241,
+  "name": "Away Player Shots",
+  "values": [
+    {
+      "value": "Martin Gerard - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Roony Bardghji - 0.5",
+      "odd": "1.04"
+    },
+    {
+      "value": "Roony Bardghji - 1.5",
+      "odd": "1.22"
+    },
+    {
+      "value": "Roony Bardghji - 2.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Roony Bardghji - 3.5",
+      "odd": "2.62"
+    },
+    {
+      "value": "Roony Bardghji - 4.5",
+      "odd": "4.50"
+    },
+    {
+      "value": "Roony Bardghji - 5.5",
+      "odd": "9.00"
+    },
+    {
+      "value": "Roony Bardghji - 6.5",
+      "odd": "17.00"
+    },
+    {
+      "value": "Roony Bardghji - 7.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Lamine Yamal - 0.5",
+      "odd": "1.02"
+    },
+    {
+      "value": "Pedri - 0.5",
+      "odd": "1.25"
+    },
+    {
+      "value": "Lamine Yamal - 1.5",
+      "odd": "1.14"
+    },
+    {
+      "value": "Pedri - 1.5",
+      "odd": "2.10"
+    },
+    {
+      "value": "Lamine Yamal - 2.5",
+      "odd": "1.44"
+    },
+    {
+      "value": "Pedri - 2.5",
+      "odd": "4.33"
+    },
+    {
+      "value": "Lamine Yamal - 3.5",
+      "odd": "2.10"
+    },
+    {
+      "value": "Pedri - 3.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Lamine Yamal - 4.5",
+      "odd": "3.40"
+    },
+    {
+      "value": "Pedri - 4.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Lamine Yamal - 5.5",
+      "odd": "6.00"
+    },
+    {
+      "value": "Lamine Yamal - 6.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Lamine Yamal - 7.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Robert Lewandowski - 0.5",
+      "odd": "1.02"
+    },
+    {
+      "value": "Robert Lewandowski - 1.5",
+      "odd": "1.14"
+    },
+    {
+      "value": "Robert Lewandowski - 2.5",
+      "odd": "1.44"
+    },
+    {
+      "value": "Robert Lewandowski - 3.5",
+      "odd": "2.00"
+    },
+    {
+      "value": "Robert Lewandowski - 4.5",
+      "odd": "3.40"
+    },
+    {
+      "value": "Robert Lewandowski - 5.5",
+      "odd": "5.50"
+    },
+    {
+      "value": "Robert Lewandowski - 6.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Raphinha - 0.5",
+      "odd": "1.05"
+    },
+    {
+      "value": "Raphinha - 1.5",
+      "odd": "1.28"
+    },
+    {
+      "value": "Raphinha - 3.5",
+      "odd": "2.75"
+    },
+    {
+      "value": "Raphinha - 4.5",
+      "odd": "5.50"
+    },
+    {
+      "value": "Raphinha - 5.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Raphinha - 6.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Raphinha - 2.5",
+      "odd": "1.80"
+    },
+    {
+      "value": "Pau Cubarsi - 0.5",
+      "odd": "1.80"
+    },
+    {
+      "value": "Pau Cubarsi - 1.5",
+      "odd": "4.33"
+    },
+    {
+      "value": "Pau Cubarsi - 2.5",
+      "odd": "13.00"
+    },
+    {
+      "value": "Robert Lewandowski - 7.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Xavi Espart - 0.5",
+      "odd": "1.57"
+    },
+    {
+      "value": "Xavi Espart - 1.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Xavi Espart - 2.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Xavi Espart - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Marcus Rashford - 0.5",
+      "odd": "1.05"
+    },
+    {
+      "value": "Marcus Rashford - 1.5",
+      "odd": "1.28"
+    },
+    {
+      "value": "Marcus Rashford - 2.5",
+      "odd": "1.80"
+    },
+    {
+      "value": "Marcus Rashford - 3.5",
+      "odd": "2.75"
+    },
+    {
+      "value": "Marcus Rashford - 4.5",
+      "odd": "5.50"
+    },
+    {
+      "value": "Marcus Rashford - 5.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Marcus Rashford - 6.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Eric Garcia - 0.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Ferran Torres - 0.5",
+      "odd": "1.04"
+    },
+    {
+      "value": "Eric Garcia - 1.5",
+      "odd": "4.00"
+    },
+    {
+      "value": "Ferran Torres - 1.5",
+      "odd": "1.25"
+    },
+    {
+      "value": "Eric Garcia - 2.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Ferran Torres - 2.5",
+      "odd": "1.73"
+    },
+    {
+      "value": "Eric Garcia - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Ferran Torres - 3.5",
+      "odd": "2.75"
+    },
+    {
+      "value": "Ferran Torres - 4.5",
+      "odd": "5.00"
+    },
+    {
+      "value": "Ferran Torres - 5.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Ferran Torres - 6.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Joao Cancelo - 0.5",
+      "odd": "1.44"
+    },
+    {
+      "value": "Joao Cancelo - 1.5",
+      "odd": "3.00"
+    },
+    {
+      "value": "Joao Cancelo - 2.5",
+      "odd": "7.00"
+    },
+    {
+      "value": "Joao Cancelo - 3.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Dani Olmo - 0.5",
+      "odd": "1.06"
+    },
+    {
+      "value": "Dani Olmo - 1.5",
+      "odd": "1.33"
+    },
+    {
+      "value": "Dani Olmo - 2.5",
+      "odd": "1.91"
+    },
+    {
+      "value": "Dani Olmo - 3.5",
+      "odd": "3.40"
+    },
+    {
+      "value": "Dani Olmo - 4.5",
+      "odd": "6.00"
+    },
+    {
+      "value": "Dani Olmo - 5.5",
+      "odd": "13.00"
+    },
+    {
+      "value": "Dani Olmo - 6.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Marc Casado - 0.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Marc Casado - 1.5",
+      "odd": "4.00"
+    },
+    {
+      "value": "Marc Casado - 2.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Marc Casado - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Fermin Lopez - 0.5",
+      "odd": "1.05"
+    },
+    {
+      "value": "Fermin Lopez - 1.5",
+      "odd": "1.30"
+    },
+    {
+      "value": "Fermin Lopez - 2.5",
+      "odd": "1.83"
+    },
+    {
+      "value": "Fermin Lopez - 3.5",
+      "odd": "3.25"
+    },
+    {
+      "value": "Fermin Lopez - 4.5",
+      "odd": "5.50"
+    },
+    {
+      "value": "Fermin Lopez - 5.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Marcus Rashford - 7.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Marc Bernal - 0.5",
+      "odd": "1.22"
+    },
+    {
+      "value": "Marc Bernal - 1.5",
+      "odd": "1.91"
+    },
+    {
+      "value": "Marc Bernal - 2.5",
+      "odd": "3.75"
+    },
+    {
+      "value": "Marc Bernal - 3.5",
+      "odd": "8.00"
+    },
+    {
+      "value": "Marc Bernal - 4.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Fermin Lopez - 6.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Ronald Araujo - 0.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Ronald Araujo - 1.5",
+      "odd": "4.00"
+    },
+    {
+      "value": "Ronald Araujo - 2.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Ronald Araujo - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Alvaro Cortes - 0.5",
+      "odd": "1.44"
+    },
+    {
+      "value": "Alvaro Cortes - 1.5",
+      "odd": "3.00"
+    },
+    {
+      "value": "Alvaro Cortes - 2.5",
+      "odd": "7.00"
+    },
+    {
+      "value": "Alvaro Cortes - 3.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Martin Gerard - 0.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Martin Gerard - 1.5",
+      "odd": "4.00"
+    },
+    {
+      "value": "Martin Gerard - 2.5",
+      "odd": "11.00"
+    }
+  ]
+}
+{
+  "id": 242,
+  "name": "Player Shots On Target",
+  "values": [
+    {
+      "value": "Roony Bardghji - 0.5",
+      "odd": "1.40"
+    },
+    {
+      "value": "Roony Bardghji - 1.5",
+      "odd": "3.00"
+    },
+    {
+      "value": "Roony Bardghji - 2.5",
+      "odd": "8.00"
+    },
+    {
+      "value": "Roony Bardghji - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Leo Shahar - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Leo Shahar - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Sandro Tonali - 0.5",
+      "odd": "2.50"
+    },
+    {
+      "value": "Sandro Tonali - 1.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Anthony Gordon - 0.5",
+      "odd": "1.53"
+    },
+    {
+      "value": "Anthony Gordon - 1.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Anthony Gordon - 2.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Anthony Gordon - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Lamine Yamal - 0.5",
+      "odd": "1.25"
+    },
+    {
+      "value": "Pedri - 0.5",
+      "odd": "2.25"
+    },
+    {
+      "value": "Lamine Yamal - 1.5",
+      "odd": "2.10"
+    },
+    {
+      "value": "Pedri - 1.5",
+      "odd": "9.00"
+    },
+    {
+      "value": "Lamine Yamal - 2.5",
+      "odd": "4.50"
+    },
+    {
+      "value": "Pedri - 2.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Lamine Yamal - 3.5",
+      "odd": "13.00"
+    },
+    {
+      "value": "Robert Lewandowski - 0.5",
+      "odd": "1.25"
+    },
+    {
+      "value": "Robert Lewandowski - 1.5",
+      "odd": "2.25"
+    },
+    {
+      "value": "Robert Lewandowski - 2.5",
+      "odd": "5.00"
+    },
+    {
+      "value": "Robert Lewandowski - 3.5",
+      "odd": "13.00"
+    },
+    {
+      "value": "Raphinha - 0.5",
+      "odd": "1.33"
+    },
+    {
+      "value": "Raphinha - 1.5",
+      "odd": "2.50"
+    },
+    {
+      "value": "Raphinha - 3.5",
+      "odd": "17.00"
+    },
+    {
+      "value": "Raphinha - 2.5",
+      "odd": "6.00"
+    },
+    {
+      "value": "Alex Murphy - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Alex Murphy - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Seung-Soo Park - 0.5",
+      "odd": "2.00"
+    },
+    {
+      "value": "Seung-Soo Park - 1.5",
+      "odd": "6.50"
+    },
+    {
+      "value": "Seung-Soo Park - 2.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Pau Cubarsi - 0.5",
+      "odd": "3.75"
+    },
+    {
+      "value": "Pau Cubarsi - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Xavi Espart - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Xavi Espart - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Jacob Ramsey - 0.5",
+      "odd": "2.25"
+    },
+    {
+      "value": "Jacob Ramsey - 1.5",
+      "odd": "9.00"
+    },
+    {
+      "value": "Jacob Ramsey - 2.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Dan Burn - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Joelinton - 0.5",
+      "odd": "2.25"
+    },
+    {
+      "value": "Harvey Barnes - 0.5",
+      "odd": "1.30"
+    },
+    {
+      "value": "Jacob Murphy - 0.5",
+      "odd": "1.80"
+    },
+    {
+      "value": "Kieran Trippier - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Lewis Hall - 0.5",
+      "odd": "3.25"
+    },
+    {
+      "value": "Valentino Livramento - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Dan Burn - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Joelinton - 1.5",
+      "odd": "9.00"
+    },
+    {
+      "value": "Harvey Barnes - 1.5",
+      "odd": "2.50"
+    },
+    {
+      "value": "Jacob Murphy - 1.5",
+      "odd": "5.00"
+    },
+    {
+      "value": "Kieran Trippier - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Lewis Hall - 1.5",
+      "odd": "17.00"
+    },
+    {
+      "value": "Valentino Livramento - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Harvey Barnes - 2.5",
+      "odd": "6.00"
+    },
+    {
+      "value": "Jacob Murphy - 2.5",
+      "odd": "17.00"
+    },
+    {
+      "value": "Harvey Barnes - 3.5",
+      "odd": "17.00"
+    },
+    {
+      "value": "Marcus Rashford - 0.5",
+      "odd": "1.40"
+    },
+    {
+      "value": "Marcus Rashford - 1.5",
+      "odd": "2.75"
+    },
+    {
+      "value": "Marcus Rashford - 2.5",
+      "odd": "7.00"
+    },
+    {
+      "value": "Marcus Rashford - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Eric Garcia - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Ferran Torres - 0.5",
+      "odd": "1.30"
+    },
+    {
+      "value": "Eric Garcia - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Ferran Torres - 1.5",
+      "odd": "2.38"
+    },
+    {
+      "value": "Ferran Torres - 2.5",
+      "odd": "5.50"
+    },
+    {
+      "value": "Ferran Torres - 3.5",
+      "odd": "15.00"
+    },
+    {
+      "value": "Anthony Elanga - 1.5",
+      "odd": "4.50"
+    },
+    {
+      "value": "Anthony Elanga - 0.5",
+      "odd": "1.73"
+    },
+    {
+      "value": "Anthony Elanga - 2.5",
+      "odd": "17.00"
+    },
+    {
+      "value": "Joao Cancelo - 0.5",
+      "odd": "3.00"
+    },
+    {
+      "value": "Joao Cancelo - 1.5",
+      "odd": "13.00"
+    },
+    {
+      "value": "Adedamola Alabi - 1.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Adedamola Alabi - 0.5",
+      "odd": "2.50"
+    },
+    {
+      "value": "Dani Olmo - 0.5",
+      "odd": "1.53"
+    },
+    {
+      "value": "Dani Olmo - 1.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Dani Olmo - 2.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Marc Casado - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Marc Casado - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Yoane Wissa - 0.5",
+      "odd": "1.36"
+    },
+    {
+      "value": "Yoane Wissa - 1.5",
+      "odd": "2.62"
+    },
+    {
+      "value": "Yoane Wissa - 2.5",
+      "odd": "7.00"
+    },
+    {
+      "value": "Yoane Wissa - 3.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Emil Krafth - 0.5",
+      "odd": "4.33"
+    },
+    {
+      "value": "Joe Willock - 0.5",
+      "odd": "2.50"
+    },
+    {
+      "value": "Lewis Miley - 0.5",
+      "odd": "2.62"
+    },
+    {
+      "value": "William Osula - 0.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Emil Krafth - 1.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Joe Willock - 1.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Lewis Miley - 1.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "William Osula - 1.5",
+      "odd": "4.33"
+    },
+    {
+      "value": "William Osula - 2.5",
+      "odd": "15.00"
+    },
+    {
+      "value": "Fermin Lopez - 0.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Fermin Lopez - 1.5",
+      "odd": "4.33"
+    },
+    {
+      "value": "Fermin Lopez - 2.5",
+      "odd": "15.00"
+    },
+    {
+      "value": "Fermin Lopez - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Malick Thiaw - 0.5",
+      "odd": "3.00"
+    },
+    {
+      "value": "Malick Thiaw - 1.5",
+      "odd": "15.00"
+    },
+    {
+      "value": "Marc Bernal - 0.5",
+      "odd": "2.25"
+    },
+    {
+      "value": "Marc Bernal - 1.5",
+      "odd": "9.00"
+    },
+    {
+      "value": "Marc Bernal - 2.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Nick Woltemade - 0.5",
+      "odd": "1.36"
+    },
+    {
+      "value": "Nick Woltemade - 1.5",
+      "odd": "2.62"
+    },
+    {
+      "value": "Nick Woltemade - 2.5",
+      "odd": "7.00"
+    },
+    {
+      "value": "Nick Woltemade - 3.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Sven Botman - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Sven Botman - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Ronald Araujo - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Ronald Araujo - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Sean Neave - 0.5",
+      "odd": "1.44"
+    },
+    {
+      "value": "Sean Neave - 1.5",
+      "odd": "3.25"
+    },
+    {
+      "value": "Sean Neave - 2.5",
+      "odd": "9.00"
+    },
+    {
+      "value": "Sean Neave - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Alvaro Cortes - 0.5",
+      "odd": "3.00"
+    },
+    {
+      "value": "Alvaro Cortes - 1.5",
+      "odd": "13.00"
+    },
+    {
+      "value": "Martin Gerard - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Martin Gerard - 1.5",
+      "odd": "19.00"
+    }
+  ]
+}
+{
+  "id": 269,
+  "name": "Home Player Shots On Target Total",
+  "values": [
+    {
+      "value": "Leo Shahar - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Leo Shahar - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Sandro Tonali - 0.5",
+      "odd": "2.50"
+    },
+    {
+      "value": "Sandro Tonali - 1.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Anthony Gordon - 0.5",
+      "odd": "1.53"
+    },
+    {
+      "value": "Anthony Gordon - 1.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Anthony Gordon - 2.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "Anthony Gordon - 3.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Alex Murphy - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Alex Murphy - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Seung-Soo Park - 0.5",
+      "odd": "2.00"
+    },
+    {
+      "value": "Seung-Soo Park - 1.5",
+      "odd": "6.50"
+    },
+    {
+      "value": "Seung-Soo Park - 2.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Jacob Ramsey - 0.5",
+      "odd": "2.25"
+    },
+    {
+      "value": "Jacob Ramsey - 1.5",
+      "odd": "9.00"
+    },
+    {
+      "value": "Jacob Ramsey - 2.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Dan Burn - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Joelinton - 0.5",
+      "odd": "2.25"
+    },
+    {
+      "value": "Harvey Barnes - 0.5",
+      "odd": "1.30"
+    },
+    {
+      "value": "Jacob Murphy - 0.5",
+      "odd": "1.80"
+    },
+    {
+      "value": "Kieran Trippier - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Lewis Hall - 0.5",
+      "odd": "3.25"
+    },
+    {
+      "value": "Valentino Livramento - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Dan Burn - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Joelinton - 1.5",
+      "odd": "9.00"
+    },
+    {
+      "value": "Harvey Barnes - 1.5",
+      "odd": "2.50"
+    },
+    {
+      "value": "Jacob Murphy - 1.5",
+      "odd": "5.00"
+    },
+    {
+      "value": "Kieran Trippier - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Lewis Hall - 1.5",
+      "odd": "17.00"
+    },
+    {
+      "value": "Valentino Livramento - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Harvey Barnes - 2.5",
+      "odd": "6.00"
+    },
+    {
+      "value": "Jacob Murphy - 2.5",
+      "odd": "17.00"
+    },
+    {
+      "value": "Harvey Barnes - 3.5",
+      "odd": "17.00"
+    },
+    {
+      "value": "Anthony Elanga - 1.5",
+      "odd": "4.50"
+    },
+    {
+      "value": "Anthony Elanga - 0.5",
+      "odd": "1.73"
+    },
+    {
+      "value": "Anthony Elanga - 2.5",
+      "odd": "17.00"
+    },
+    {
+      "value": "Adedamola Alabi - 1.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Adedamola Alabi - 0.5",
+      "odd": "2.50"
+    },
+    {
+      "value": "Yoane Wissa - 0.5",
+      "odd": "1.36"
+    },
+    {
+      "value": "Yoane Wissa - 1.5",
+      "odd": "2.62"
+    },
+    {
+      "value": "Yoane Wissa - 2.5",
+      "odd": "7.00"
+    },
+    {
+      "value": "Yoane Wissa - 3.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Emil Krafth - 0.5",
+      "odd": "4.33"
+    },
+    {
+      "value": "Joe Willock - 0.5",
+      "odd": "2.50"
+    },
+    {
+      "value": "Lewis Miley - 0.5",
+      "odd": "2.62"
+    },
+    {
+      "value": "William Osula - 0.5",
+      "odd": "1.67"
+    },
+    {
+      "value": "Emil Krafth - 1.5",
+      "odd": "21.00"
+    },
+    {
+      "value": "Joe Willock - 1.5",
+      "odd": "10.00"
+    },
+    {
+      "value": "Lewis Miley - 1.5",
+      "odd": "11.00"
+    },
+    {
+      "value": "William Osula - 1.5",
+      "odd": "4.33"
+    },
+    {
+      "value": "William Osula - 2.5",
+      "odd": "15.00"
+    },
+    {
+      "value": "Malick Thiaw - 0.5",
+      "odd": "3.00"
+    },
+    {
+      "value": "Malick Thiaw - 1.5",
+      "odd": "15.00"
+    },
+    {
+      "value": "Nick Woltemade - 0.5",
+      "odd": "1.36"
+    },
+    {
+      "value": "Nick Woltemade - 1.5",
+      "odd": "2.62"
+    },
+    {
+      "value": "Nick Woltemade - 2.5",
+      "odd": "7.00"
+    },
+    {
+      "value": "Nick Woltemade - 3.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Sven Botman - 0.5",
+      "odd": "3.50"
+    },
+    {
+      "value": "Sven Botman - 1.5",
+      "odd": "19.00"
+    },
+    {
+      "value": "Sean Neave - 0.5",
+      "odd": "1.44"
+    },
+    {
+      "value": "Sean Neave - 1.5",
+      "odd": "3.25"
+    },
+    {
+      "value": "Sean Neave - 2.5",
+      "odd": "9.00"
+    },
+    {
+      "value": "Sean Neave - 3.5",
+      "odd": "21.00"
+    }
+  ]
+}
+{
+  "id": 275,
+  "name": "Away Player Shots On Target Total",
+  "values": [
+    {
+      "value": "Roony Bardghji",
+      "odd": "17.00"
+    },
+    {
+      "value": "Leo Shahar",
+      "odd": "26.00"
+    },
+    {
+      "value": "Daniel Rodriguez",
+      "odd": "17.00"
+    },
+    {
+      "value": "Juan Hernandez",
+      "odd": "17.00"
+    },
+    {
+      "value": "Jules Kounde",
+      "odd": "19.00"
+    },
+    {
+      "value": "Lamine Yamal",
+      "odd": "23.00"
+    },
+    {
+      "value": "Pedri",
+      "odd": "34.00"
+    },
+    {
+      "value": "Pau Cubarsi",
+      "odd": "15.00"
+    },
+    {
+      "value": "Joao Cancelo",
+      "odd": "67.00"
+    },
+    {
+      "value": "Jofre Torrents",
+      "odd": "34.00"
+    },
+    {
+      "value": "Raphinha",
+      "odd": "29.00"
+    },
+    {
+      "value": "Seung-Soo Park",
+      "odd": "41.00"
+    },
+    {
+      "value": "Xavi Espart",
+      "odd": "81.00"
+    },
+    {
+      "value": "Marc Bernal",
+      "odd": "13.00"
+    },
+    {
+      "value": "Ronald Araujo",
+      "odd": "12.00"
+    },
+    {
+      "value": "Toni Fernandez",
+      "odd": "13.00"
+    },
+    {
+      "value": "Marc Casado",
+      "odd": "67.00"
+    },
+    {
+      "value": "Eric Garcia",
+      "odd": "15.00"
+    },
+    {
+      "value": "Dani Olmo",
+      "odd": "29.00"
+    },
+    {
+      "value": "Adedamola Alabi",
+      "odd": "41.00"
+    },
+    {
+      "value": "Lewis Miley",
+      "odd": "23.00"
+    },
+    {
+      "value": "Fermin Lopez",
+      "odd": "19.00"
+    },
+    {
+      "value": "Anthony Elanga",
+      "odd": "23.00"
+    },
+    {
+      "value": "Ferran Torres",
+      "odd": "17.00"
+    },
+    {
+      "value": "Robert Lewandowski",
+      "odd": "5.50"
+    },
+    {
+      "value": "Jacob Ramsey",
+      "odd": "51.00"
+    },
+    {
+      "value": "Anthony Gordon",
+      "odd": "17.00"
+    },
+    {
+      "value": "Dan Burn",
+      "odd": "12.00"
+    },
+    {
+      "value": "Harvey Barnes",
+      "odd": "26.00"
+    },
+    {
+      "value": "Jacob Murphy",
+      "odd": "34.00"
+    },
+    {
+      "value": "Joe Willock",
+      "odd": "41.00"
+    },
+    {
+      "value": "Kieran Trippier",
+      "odd": "81.00"
+    },
+    {
+      "value": "Lewis Hall",
+      "odd": "51.00"
+    },
+    {
+      "value": "Sandro Tonali",
+      "odd": "51.00"
+    },
+    {
+      "value": "Marcus Rashford",
+      "odd": "26.00"
+    },
+    {
+      "value": "Malick Thiaw",
+      "odd": "12.00"
+    },
+    {
+      "value": "Nick Woltemade",
+      "odd": "4.00"
+    },
+    {
+      "value": "Frenkie De Jong",
+      "odd": "51.00"
+    },
+    {
+      "value": "Alex Balde",
+      "odd": "67.00"
+    },
+    {
+      "value": "Alex Murphy",
+      "odd": "19.00"
+    },
+    {
+      "value": "Emil Krafth",
+      "odd": "26.00"
+    },
+    {
+      "value": "William Osula",
+      "odd": "17.00"
+    },
+    {
+      "value": "Joelinton",
+      "odd": "21.00"
+    },
+    {
+      "value": "Valentino Livramento",
+      "odd": "23.00"
+    },
+    {
+      "value": "Sven Botman",
+      "odd": "12.00"
+    },
+    {
+      "value": "Yoane Wissa",
+      "odd": "11.00"
+    },
+    {
+      "value": "Sean Neave",
+      "odd": "15.00"
+    },
+    {
+      "value": "Martin Gerard",
+      "odd": "34.00"
+    }
+  ]
+}
+{
+  "id": 276,
+  "name": "Away Player Shots Total",
+  "values": [
+    {
+      "value": "Over",
+      "odd": "1.80"
+    },
+    {
+      "value": "Under",
+      "odd": "1.91"
+    }
+  ]
+}

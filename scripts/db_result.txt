@@ -1,0 +1,9 @@
+TABLAS: ['team_stats', 'standings', 'players', 'h2h', 'last_fixtures', 'predictions', 'update_log', 'sqlite_sequence', 'bet_tracking', 'backtest_results', 'backtest_jugadores', 'backtest_tendencias', 'calendario']
+
+BACKTEST_TENDENCIAS (1 filas):
+  > Liga='🇪🇺 Europa League' | Merc='Under 2.5 Goles' | Total=3 | Aciertos=3 | Prec=100.0 | Nota='⏳ POCOS DATOS (3 verificados)'
+
+BET_TRACKING: 3 verificadas, 3 pendientes
+  liga='🇪🇺 Europa League' | merc='⚽ Menos de 2.5 Goles @1.7' | gano=1
+  liga='🇪🇺 Europa League' | merc='⚽ Menos de 2.5 Goles @1.54' | gano=1
+  liga='🇪🇺 Europa League' | merc='⚽ Menos de 2.5 Goles @1.64' | gano=1

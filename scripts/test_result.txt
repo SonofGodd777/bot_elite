@@ -1,0 +1,49 @@
+﻿python : Traceback (most 
+recent call last):
+En línea: 1 Carácter: 1
++ python 
+scripts\test_parser.py 2>&1 | 
+Out-File -Encoding utf8 
+scripts\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~
+    + CategoryInfo          : 
+    NotSpecified: (Traceback  
+   (most recent call last):   
+ :String) [], RemoteExcept    
+ion
+    + FullyQualifiedErrorId : 
+    NativeCommandError
+ 
+  File "C:\Users\traba\OneDriv
+e\Desktop\bot_elite\scripts\te
+st_parser.py", line 55, in 
+<module>
+=== RESULTADO DEL PARSER ===
+Home: Vasco DA Gama
+Away: Palmeiras
+home_goals_avg: 0.75 (esperado: 0.75)
+away_goals_avg: 3.0 (esperado: 3.0)
+home_corners_avg: 4.2 (esperado: 4.2)
+away_corners_avg: 5.5 (esperado: 5.5)
+home_corners_contra_avg: 4.2 (esperado: 5.8)
+away_corners_contra_avg: 5.5 (esperado: 4.0)
+home_cards_avg: 2.6 (esperado: 2.6)
+away_cards_avg: 1.7 (esperado: 1.7)
+    print(f"\n\u2705 
+home_goals_avg correcto: 
+{datos['home_goals_avg']}")
+  File "C:\Users\traba\AppData
+\Local\Programs\Python\Python3
+12\Lib\encodings\cp1252.py", 
+line 19, in encode
+    return codecs.charmap_enco
+de(input,self.errors,encoding_
+table)[0]
+           ^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^
+UnicodeEncodeError: 'charmap' 
+codec can't encode character 
+'\u2705' in position 2: 
+character maps to <undefined>
