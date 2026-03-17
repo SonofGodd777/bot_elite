@@ -1,48 +1,31 @@
 # Bot Champions Lab
 
-Bot paralelo y más pequeño para depurar solo `Champions League` sin tocar el flujo del bot normal.
+Laboratorio aislado para reconstruir el bot alrededor de un canon de mercados.
 
-## Objetivo de esta versión
+## Objetivo
 
-- aislar errores con menos partidos
-- trabajar solo prepartido
-- reutilizar el motor útil del proyecto principal
-- dejar el bot grande en pausa
+Primero resolver semantica:
 
-## Token recomendado
+- distinguir `Partido` vs `Local` vs `Visitante` vs `1T/2T`
+- dejar de depender del reporte de texto como nucleo
+- mostrar raw market + parser canonico antes de meter IA
 
-En `.env` agrega un token propio:
+## Estructura
 
-```env
-TELEGRAM_TOKEN_CHAMPIONS=tu_token_nuevo
-```
+- `core/`: enums, modelos y config
+- `providers/`: acceso a API-Football, FotMob y BetPlay
+- `parsers/`: traduccion de JSON crudo a `MarketPick`
+- `analysis/`: construccion de contexto estructurado
+- `presentation/`: renderer Telegram
+- `app/`: orquestacion del flujo
 
-Si no existe, usará `TELEGRAM_TOKEN` como fallback temporal.
-
-## Ejecutar
-
-Desde la raíz del proyecto:
+## Uso
 
 ```powershell
 python bot_champions\bot.py
 ```
 
-## Flujo actual
+## Nota
 
-1. `Champions hoy`
-2. `Champions mañana`
-3. elegir partido
-4. ver análisis
-5. opcional: `Ver reporte`
-
-## Qué reutiliza
-
-- `scripts/sportmonks.py`
-- `scripts/ai_engine.py`
-
-## Qué NO toca
-
-- el menú del bot normal
-- live
-- combinadas
-- francotirador
+La primera version del laboratorio prioriza auditoria y semantica.
+No busca vender picks finales hasta que el parser y el contexto esten estables.

@@ -1,45 +1,35 @@
 from __future__ import annotations
 
+import json
 import sys
 import textwrap
 from pathlib import Path
+from time import perf_counter
 
 import telebot
 from telebot.types import InlineKeyboardButton, InlineKeyboardMarkup
+
 
 if __package__ in {None, ""}:
     ROOT_DIR = Path(__file__).resolve().parents[1]
     if str(ROOT_DIR) not in sys.path:
         sys.path.insert(0, str(ROOT_DIR))
-    from bot_champions.services import (  # type: ignore
-        buscar_partido,
-        generar_analisis_champions,
-        obtener_partidos_champions,
-    )
-    from bot_champions.settings import (  # type: ignore
-        BOT_NAME,
-        DEFAULT_MODE,
-        TELEGRAM_TOKEN_CHAMPIONS,
-    )
-else:
-    from bot_champions.services import (
-        buscar_partido,
-        generar_analisis_champions,
-        obtener_partidos_champions,
-    )
-    from bot_champions.settings import BOT_NAME, DEFAULT_MODE, TELEGRAM_TOKEN_CHAMPIONS
+
+from bot_champions.app.match_service import build_match_bundle, find_match, list_matches
+from bot_champions.analysis.narrative_engine import judge_bundle
+from bot_champions.core.config import BOT_NAME, TELEGRAM_TOKEN_CHAMPIONS
+from bot_champions.core.models import MatchLabBundle
+from bot_champions.presentation.renderer import render_match_bundle
+from bot_champions.utils.trace import trace, trace_elapsed
 
 
 if not TELEGRAM_TOKEN_CHAMPIONS:
-    raise RuntimeError(
-        "Falta TELEGRAM_TOKEN_CHAMPIONS en .env "
-        "(o TELEGRAM_TOKEN como fallback temporal)."
-    )
+    raise RuntimeError("Falta TELEGRAM_TOKEN_CHAMPIONS en .env")
 
 
 bot = telebot.TeleBot(TELEGRAM_TOKEN_CHAMPIONS, parse_mode=None)
-user_state = {}
-analysis_cache = {}
+user_state: dict[int, dict] = {}
+bundle_cache: dict[int, dict[int, dict]] = {}
 
 
 def _uid(message_or_call) -> int:
@@ -47,185 +37,199 @@ def _uid(message_or_call) -> int:
 
 
 def _menu_markup() -> InlineKeyboardMarkup:
-    n_hoy = len(obtener_partidos_champions("hoy"))
-    n_manana = len(obtener_partidos_champions("manana"))
+    today_count = len(list_matches("hoy"))
+    tomorrow_count = len(list_matches("manana"))
     markup = InlineKeyboardMarkup(row_width=2)
     markup.add(
-        InlineKeyboardButton(f"🏆 Champions hoy ({n_hoy})", callback_data="ucl_day_hoy"),
-        InlineKeyboardButton(f"🌙 Champions mañana ({n_manana})", callback_data="ucl_day_manana"),
+        InlineKeyboardButton(f"Champions hoy ({today_count})", callback_data="ucl_day_hoy"),
+        InlineKeyboardButton(f"Champions manana ({tomorrow_count})", callback_data="ucl_day_manana"),
     )
     return markup
 
 
-def _post_analysis_markup(fixture_id: int, dia: str) -> InlineKeyboardMarkup:
+def _post_analysis_markup(fixture_id: int, day_key: str) -> InlineKeyboardMarkup:
     markup = InlineKeyboardMarkup(row_width=2)
     markup.add(
-        InlineKeyboardButton("🔄 Re-analizar", callback_data=f"ucl_fix_{fixture_id}"),
-        InlineKeyboardButton("📄 Ver reporte", callback_data=f"ucl_rep_{fixture_id}"),
+        InlineKeyboardButton("Ver raw goles", callback_data=f"ucl_raw_{fixture_id}"),
     )
     markup.add(
-        InlineKeyboardButton("⚽ Otros partidos", callback_data=f"ucl_day_{dia}"),
-        InlineKeyboardButton("🏠 Menú", callback_data="ucl_menu"),
+        InlineKeyboardButton("Otros partidos", callback_data=f"ucl_day_{day_key}"),
+        InlineKeyboardButton("Menu", callback_data="ucl_menu"),
     )
     return markup
 
 
-def enviar_menu(chat_id: int):
-    texto = textwrap.dedent(
+def _store_matches(user_id: int, day_key: str, matches: list[dict]) -> None:
+    user_state.setdefault(user_id, {})
+    user_state[user_id]["day_key"] = day_key
+    user_state[user_id]["matches"] = matches
+
+
+def _shown_uids(user_id: int, fixture_id: int) -> set[str]:
+    shown = (((user_state.get(user_id, {}) or {}).get("shown_uids", {}) or {}).get(fixture_id, []))
+    return {str(item) for item in shown if str(item).strip()}
+
+
+def _remember_shown_uids(user_id: int, fixture_id: int, bundle: MatchLabBundle) -> None:
+    shown_map = user_state.setdefault(user_id, {}).setdefault("shown_uids", {})
+    current = {str(item) for item in shown_map.get(fixture_id, []) if str(item).strip()}
+    verdict = bundle.judge_verdict
+    if verdict is not None:
+        current.update(strategy.candidate_uid for strategy in verdict.strategies if strategy.candidate_uid)
+    shown_map[fixture_id] = sorted(current)
+
+
+def send_menu(chat_id: int) -> None:
+    text = textwrap.dedent(
         f"""\
-        🧪 {BOT_NAME}
-        Extensión paralela para depurar solo Champions League.
+        {BOT_NAME}
+        Laboratorio de Champions orientado a semantica y contexto estructurado.
 
-        Enfoque v1:
-        - solo Champions
-        - solo prepartido
-        - un flujo más limpio para detectar errores rápido
-
-        Elige qué jornada quieres revisar:
+        Esta version no intenta maquillar picks.
+        Primero canoniza mercados y muestra de donde sale cada cosa.
         """
     )
-    bot.send_message(chat_id, texto, reply_markup=_menu_markup())
+    bot.send_message(chat_id, text, reply_markup=_menu_markup())
 
 
-def _guardar_partidos(uid: int, dia: str, partidos: list[dict]):
-    if uid not in user_state:
-        user_state[uid] = {}
-    user_state[uid]["dia"] = dia
-    user_state[uid]["partidos"] = partidos
+def show_matches(chat_id: int, user_id: int, day_key: str) -> None:
+    matches = list_matches(day_key)
+    _store_matches(user_id, day_key, matches)
 
-
-def mostrar_partidos(chat_id: int, uid: int, dia: str):
-    bot.send_message(chat_id, "📅 Cargando partidos de Champions...")
-    partidos = obtener_partidos_champions(dia)
-    _guardar_partidos(uid, dia, partidos)
-
-    if not partidos:
-        if dia == "hoy":
-            partidos_manana = obtener_partidos_champions("manana")
-            if partidos_manana:
-                _guardar_partidos(uid, "manana", partidos_manana)
-                markup = InlineKeyboardMarkup(row_width=2)
-                markup.add(
-                    InlineKeyboardButton(
-                        f"🌙 Ver Champions mañana ({len(partidos_manana)})",
-                        callback_data="ucl_day_manana",
-                    ),
-                    InlineKeyboardButton("🏠 Menú", callback_data="ucl_menu"),
+    if not matches:
+        alt = "manana" if day_key == "hoy" else "hoy"
+        alt_matches = list_matches(alt)
+        markup = InlineKeyboardMarkup(row_width=2)
+        if alt_matches:
+            markup.add(
+                InlineKeyboardButton(
+                    f"Ver Champions {alt} ({len(alt_matches)})",
+                    callback_data=f"ucl_day_{alt}",
                 )
-                bot.send_message(
-                    chat_id,
-                    "ℹ️ Hoy no hay partidos de Champions.\n"
-                    f"Pero mañana sí hay {len(partidos_manana)} juego(s) cargados.",
-                    reply_markup=markup,
-                )
-                return
+            )
+        markup.add(InlineKeyboardButton("Menu", callback_data="ucl_menu"))
         bot.send_message(
             chat_id,
-            f"❌ No encontré partidos de Champions para {'mañana' if dia == 'manana' else 'hoy'}.",
-            reply_markup=_menu_markup(),
+            f"No encontre partidos para {day_key}.",
+            reply_markup=markup,
         )
         return
 
     markup = InlineKeyboardMarkup(row_width=1)
-    for partido in partidos:
-        home = partido.get("home_name", "?")
-        away = partido.get("away_name", "?")
-        hora = partido.get("hora", "--:--")
-        live_badge = " ⚡" if partido.get("en_vivo") else ""
+    for match in matches:
+        home = match.get("home_name", "?")
+        away = match.get("away_name", "?")
+        hour = match.get("hora", "--:--")
         markup.add(
             InlineKeyboardButton(
-                f"{home} vs {away} | {hora}{live_badge}",
-                callback_data=f"ucl_fix_{partido['fixture_id']}",
+                f"{home} vs {away} | {hour}",
+                callback_data=f"ucl_fix_{match['fixture_id']}",
             )
         )
-    markup.add(InlineKeyboardButton("🏠 Menú", callback_data="ucl_menu"))
-
-    titulo = "🌙 Champions mañana" if dia == "manana" else "🏆 Champions hoy"
-    bot.send_message(chat_id, f"{titulo}\nElige el partido:", reply_markup=markup)
+    markup.add(InlineKeyboardButton("Menu", callback_data="ucl_menu"))
+    bot.send_message(chat_id, f"Champions {day_key}\nElige el partido:", reply_markup=markup)
 
 
-def ejecutar_analisis(chat_id: int, uid: int, fixture_id: int):
-    datos = user_state.get(uid, {})
-    partidos = datos.get("partidos", [])
-    dia = datos.get("dia", "hoy")
-    partido = buscar_partido(partidos, fixture_id)
-
-    if not partido:
-        bot.send_message(chat_id, "❌ No pude ubicar ese partido dentro del flujo cargado.")
-        mostrar_partidos(chat_id, uid, dia)
+def run_analysis(chat_id: int, user_id: int, fixture_id: int, explore: bool = False) -> None:
+    total_started = perf_counter()
+    state = user_state.get(user_id, {})
+    matches = state.get("matches", [])
+    day_key = state.get("day_key", "hoy")
+    match = find_match(matches, fixture_id)
+    if not match:
+        bot.send_message(chat_id, "No pude ubicar ese partido dentro del flujo actual.")
+        show_matches(chat_id, user_id, day_key)
         return
 
-    if partido.get("en_vivo"):
-        bot.send_message(
-            chat_id,
-            "⏸️ Esta primera versión está pensada para prepartido.\n"
-            "Si ese juego ya está en vivo, mejor lo dejamos fuera del laboratorio por ahora."
+    if explore and fixture_id in bundle_cache.get(user_id, {}):
+        trace(f"Run analysis | mode=explore | fixture_id={fixture_id} | user={user_id}")
+        bot.send_message(chat_id, "Re-analizando y buscando otras 5 del mismo tablero...")
+        try:
+            started = perf_counter()
+            bundle = MatchLabBundle.model_validate(bundle_cache[user_id][fixture_id])
+            trace_elapsed("Cache restore", started, f"fixture_id={fixture_id}")
+        except Exception as exc:
+            bot.send_message(chat_id, f"Error reconstruyendo cache: {exc}")
+            return
+        started = perf_counter()
+        bundle.judge_verdict = judge_bundle(
+            bundle,
+            exposed_uids=_shown_uids(user_id, fixture_id),
+            explore_mode=True,
         )
-        mostrar_partidos(chat_id, uid, dia)
-        return
+        trace_elapsed("Judge explore", started, f"fixture_id={fixture_id}")
+    else:
+        trace(f"Run analysis | mode=fresh | fixture_id={fixture_id} | user={user_id}")
+        bot.send_message(chat_id, "Construyendo contexto estructurado, parser canonico y ranking del partido...")
+        try:
+            started = perf_counter()
+            bundle = build_match_bundle(fixture_id, seed_match=match)
+            trace_elapsed("Build bundle", started, f"fixture_id={fixture_id}")
+        except Exception as exc:
+            bot.send_message(chat_id, f"Error armando el bundle: {exc}")
+            return
+        started = perf_counter()
+        bundle.judge_verdict = judge_bundle(bundle)
+        trace_elapsed("Judge fresh", started, f"fixture_id={fixture_id}")
 
-    bot.send_message(chat_id, "📐 Calculando análisis prepartido de Champions...")
-    resultado = generar_analisis_champions(partido, modo=DEFAULT_MODE)
-    texto = resultado["texto"]
-    reporte = resultado["reporte"]
-
-    if uid not in analysis_cache:
-        analysis_cache[uid] = {}
-    analysis_cache[uid][fixture_id] = {
-        "texto": texto,
-        "reporte": reporte,
-        "dia": dia,
-    }
-
-    bot.send_message(
-        chat_id,
-        texto[:4000],
-        reply_markup=_post_analysis_markup(fixture_id, dia),
-    )
+    bundle_cache.setdefault(user_id, {})
+    bundle_cache[user_id][fixture_id] = bundle.model_dump()
+    _remember_shown_uids(user_id, fixture_id, bundle)
+    shown_count = len(_shown_uids(user_id, fixture_id))
+    trace(f"Shown memory | fixture_id={fixture_id} | stored={shown_count}")
+    text = render_match_bundle(bundle)
+    bot.send_message(chat_id, text[:4000], reply_markup=_post_analysis_markup(fixture_id, day_key))
+    trace_elapsed("Run analysis done", total_started, f"fixture_id={fixture_id} | explore={explore}")
 
 
 @bot.message_handler(commands=["start", "menu"])
 def handle_start(message):
-    enviar_menu(message.chat.id)
+    send_menu(message.chat.id)
 
 
 @bot.callback_query_handler(func=lambda c: c.data == "ucl_menu")
 def callback_menu(call):
     bot.answer_callback_query(call.id)
-    enviar_menu(call.message.chat.id)
+    send_menu(call.message.chat.id)
 
 
 @bot.callback_query_handler(func=lambda c: c.data.startswith("ucl_day_"))
 def callback_day(call):
     bot.answer_callback_query(call.id)
-    dia = call.data.replace("ucl_day_", "", 1)
-    mostrar_partidos(call.message.chat.id, _uid(call), dia)
+    day_key = call.data.replace("ucl_day_", "", 1)
+    show_matches(call.message.chat.id, _uid(call), day_key)
 
 
 @bot.callback_query_handler(func=lambda c: c.data.startswith("ucl_fix_"))
 def callback_fix(call):
     bot.answer_callback_query(call.id)
     fixture_id = int(call.data.replace("ucl_fix_", "", 1))
-    ejecutar_analisis(call.message.chat.id, _uid(call), fixture_id)
+    run_analysis(call.message.chat.id, _uid(call), fixture_id)
 
 
-@bot.callback_query_handler(func=lambda c: c.data.startswith("ucl_rep_"))
-def callback_rep(call):
+@bot.callback_query_handler(func=lambda c: c.data.startswith("ucl_re_"))
+def callback_re(call):
     bot.answer_callback_query(call.id)
-    fixture_id = int(call.data.replace("ucl_rep_", "", 1))
-    uid = _uid(call)
-    cached = analysis_cache.get(uid, {}).get(fixture_id)
-    if not cached or not cached.get("reporte"):
-        bot.send_message(call.message.chat.id, "❌ No tengo reporte guardado para ese análisis.")
+    bot.send_message(call.message.chat.id, "Re-analizar queda desactivado temporalmente mientras cerramos esa parte.")
+
+
+@bot.callback_query_handler(func=lambda c: c.data.startswith("ucl_raw_"))
+def callback_raw(call):
+    bot.answer_callback_query(call.id)
+    fixture_id = int(call.data.replace("ucl_raw_", "", 1))
+    cached = bundle_cache.get(_uid(call), {}).get(fixture_id)
+    if not cached:
+        bot.send_message(call.message.chat.id, "No tengo raw guardado para ese partido.")
         return
 
-    reporte = cached["reporte"]
-    for i in range(0, min(len(reporte), 12000), 3900):
-        bot.send_message(call.message.chat.id, reporte[i:i + 3900])
+    raw = cached.get("raw_goals_markets", [])
+    payload = json.dumps(raw[:6], ensure_ascii=False, indent=2)
+    for idx in range(0, len(payload), 3900):
+        bot.send_message(call.message.chat.id, payload[idx:idx + 3900])
 
 
-def main():
-    print(f"[{BOT_NAME}] levantando bot paralelo...")
+def main() -> None:
+    print(f"[{BOT_NAME}] laboratorio semantico levantando...")
     bot.infinity_polling(skip_pending=True, timeout=30, long_polling_timeout=30)
 
 
