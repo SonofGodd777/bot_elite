@@ -854,7 +854,7 @@ def mostrar_estado(chat_id, uid):
 # ANALIZAR PARTIDO
 # ═══════════════════════════════════════════
 
-def iniciar_analizar(chat_id, uid, modo="grinding"):
+def _iniciar_analizar_legacy(chat_id, uid, modo="grinding"):
     user_data[uid] = user_data.get(uid, {})
     user_data[uid]["modo_analisis"] = "grinding"
     perfiles = {

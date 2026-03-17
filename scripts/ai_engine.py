@@ -95,7 +95,20 @@ def _team_matches_strict(team_name: str, target_name: str) -> bool:
 
     team_tokens = {t for t in team_norm.split() if len(t) > 2}
     target_tokens = {t for t in target_norm.split() if len(t) > 2}
-    return bool(team_tokens and target_tokens and team_tokens.intersection(target_tokens))
+    overlap = team_tokens.intersection(target_tokens)
+    if not (team_tokens and target_tokens and overlap):
+        return False
+    if len(overlap) >= 2:
+        return True
+
+    ambiguous = {
+        "sporting", "real", "city", "united", "athletic", "atletico",
+        "inter", "union", "deportivo", "dynamo", "dinamo",
+    }
+    only = next(iter(overlap))
+    if only in ambiguous:
+        return False
+    return True
 
 
 def _betplay_norm(txt: str) -> str:
@@ -334,13 +347,31 @@ def _betplay_parse_cuotas_from_offers(offers: list, home: str, away: str) -> dic
                     cuotas.setdefault(f"corners_under_{line_txt}", round(odds, 2))
 
             elif (
-                ("over/under" in market_text or "total" in market_text or "asian totals" in market_text)
+                ("goals over/under" in market_text or "goal line" in market_text or "asian totals" in market_text)
                 and "corner" not in market_text
                 and "booking" not in market_text
                 and "card" not in market_text
+                and "1st half" not in market_text
+                and "2nd half" not in market_text
+                and "first half" not in market_text
+                and "second half" not in market_text
+                and "1.ª parte" not in market_text
+                and "2.ª parte" not in market_text
+                and "primera parte" not in market_text
+                and "segunda parte" not in market_text
+                and "team total" not in market_text
+                and "total de goles del equipo" not in market_text
+                and "a favor de" not in market_text
+                and "local" not in market_text
+                and "visitante" not in market_text
+                and "total - home" not in market_text
+                and "total - away" not in market_text
+                and "home team" not in market_text
+                and "away team" not in market_text
                 and "player" not in market_text
                 and "shot" not in market_text
                 and "target" not in market_text
+                and not participant
                 and line is not None
             ):
                 line_txt = str(line).rstrip("0").rstrip(".")
@@ -513,7 +544,10 @@ def _buscar_jugadores_sofascore(home: str, away: str, liga: str) -> list:
             termino = normalizar_equipo_busqueda(equipo_nombre)
             if usar_detalle:
                 rows_home = conn.execute(f"""
-                    SELECT jugador, position as posicion, equipo,
+                    SELECT
+                           COALESCE(player_id, 0) as player_id,
+                           COALESCE(team_id, 0) as team_id,
+                           jugador, position as posicion, equipo,
                            COUNT(*) as partidos,
                            AVG(disparos) as avg_disparos,
                            AVG(COALESCE(al_arco, 0)) as avg_arco,
@@ -523,13 +557,16 @@ def _buscar_jugadores_sofascore(home: str, away: str, liga: str) -> list:
                     WHERE equipo LIKE ?
                       AND side = 'home'
                       AND position != 'G' AND minutos >= 45
-                    GROUP BY jugador
+                    GROUP BY player_id, team_id, jugador
                     HAVING partidos >= 3 AND (avg_disparos > 0.5 OR avg_arco > 0.2 OR avg_amarillas > 0.15)
                     ORDER BY avg_arco DESC, avg_disparos DESC
                 """, (f"%{termino}%",)).fetchall()
 
                 rows_away = conn.execute(f"""
-                    SELECT jugador, position as posicion, equipo,
+                    SELECT
+                           COALESCE(player_id, 0) as player_id,
+                           COALESCE(team_id, 0) as team_id,
+                           jugador, position as posicion, equipo,
                            COUNT(*) as partidos,
                            AVG(disparos) as avg_disparos,
                            AVG(COALESCE(al_arco, 0)) as avg_arco,
@@ -539,8 +576,8 @@ def _buscar_jugadores_sofascore(home: str, away: str, liga: str) -> list:
                     WHERE equipo LIKE ?
                       AND side = 'away'
                       AND position != 'G' AND minutos >= 45
-                    GROUP BY jugador
-                    HAVING partidos >= 3 AND (avg_disparos > 0.5 OR avg_arco > 0.2 OR avg_amarillas > 0.15)
+                    GROUP BY player_id, team_id, jugador
+                     HAVING partidos >= 3 AND (avg_disparos > 0.5 OR avg_arco > 0.2 OR avg_amarillas > 0.15)
                      ORDER BY avg_arco DESC, avg_disparos DESC
                  """, (f"%{termino}%",)).fetchall()
 
@@ -549,7 +586,10 @@ def _buscar_jugadores_sofascore(home: str, away: str, liga: str) -> list:
 
                 if not rows_home and not rows_away:
                     rows_home = conn.execute(f"""
-                        SELECT jugador, position as posicion,
+                        SELECT
+                               COALESCE(player_id, 0) as player_id,
+                               COALESCE(team_id, 0) as team_id,
+                               jugador, position as posicion,
                                equipo,
                                COUNT(*) as partidos,
                                AVG(disparos) as avg_disparos,
@@ -559,7 +599,7 @@ def _buscar_jugadores_sofascore(home: str, away: str, liga: str) -> list:
                         FROM {tabla_detalle}
                         WHERE equipo LIKE ?
                           AND position != 'G' AND minutos >= 45
-                         GROUP BY jugador
+                         GROUP BY player_id, team_id, jugador
                          HAVING partidos >= 3 AND (avg_disparos > 0.5 OR avg_arco > 0.2 OR avg_amarillas > 0.15)
                          ORDER BY avg_arco DESC, avg_disparos DESC
                      """, (f"%{termino}%",)).fetchall()
@@ -568,7 +608,10 @@ def _buscar_jugadores_sofascore(home: str, away: str, liga: str) -> list:
             else:
                 # Fallback a la tabla vieja si la nueva no existe.
                 rows_home = conn.execute("""
-                    SELECT jugador, posicion, equipo,
+                    SELECT
+                           COALESCE(player_id, 0) as player_id,
+                           COALESCE(team_id, 0) as team_id,
+                           jugador, posicion, equipo,
                            COUNT(*) as partidos,
                            AVG(disparos_total) as avg_disparos,
                            AVG(COALESCE(disparos_arco, 0)) as avg_arco,
@@ -578,13 +621,16 @@ def _buscar_jugadores_sofascore(home: str, away: str, liga: str) -> list:
                     WHERE home LIKE ?
                       AND es_local = 1
                       AND posicion != 'G' AND minutos >= 45
-                    GROUP BY jugador
+                    GROUP BY player_id, team_id, jugador
                      HAVING partidos >= 3 AND avg_disparos > 0.5
                      ORDER BY avg_disparos DESC
                  """, (f"%{termino}%",)).fetchall()
 
                 rows_away = conn.execute("""
-                    SELECT jugador, posicion, equipo,
+                    SELECT
+                           COALESCE(player_id, 0) as player_id,
+                           COALESCE(team_id, 0) as team_id,
+                           jugador, posicion, equipo,
                            COUNT(*) as partidos,
                            AVG(disparos_total) as avg_disparos,
                            AVG(COALESCE(disparos_arco, 0)) as avg_arco,
@@ -594,7 +640,7 @@ def _buscar_jugadores_sofascore(home: str, away: str, liga: str) -> list:
                     WHERE away LIKE ?
                       AND es_local = 0
                       AND posicion != 'G' AND minutos >= 45
-                    GROUP BY jugador
+                    GROUP BY player_id, team_id, jugador
                      HAVING partidos >= 3 AND avg_disparos > 0.5
                      ORDER BY avg_disparos DESC
                  """, (f"%{termino}%",)).fetchall()
@@ -604,7 +650,10 @@ def _buscar_jugadores_sofascore(home: str, away: str, liga: str) -> list:
 
                 if not rows_home and not rows_away:
                     rows_home = conn.execute("""
-                        SELECT jugador, posicion, equipo,
+                        SELECT
+                               COALESCE(player_id, 0) as player_id,
+                               COALESCE(team_id, 0) as team_id,
+                               jugador, posicion, equipo,
                                COUNT(*) as partidos,
                                AVG(disparos_total) as avg_disparos,
                                AVG(COALESCE(disparos_arco, 0)) as avg_arco,
@@ -613,7 +662,7 @@ def _buscar_jugadores_sofascore(home: str, away: str, liga: str) -> list:
                         FROM backtest_jugadores
                         WHERE (home LIKE ? OR away LIKE ?)
                           AND posicion != 'G' AND minutos >= 45
-                         GROUP BY jugador
+                         GROUP BY player_id, team_id, jugador
                          HAVING partidos >= 3 AND avg_disparos > 0.5
                          ORDER BY avg_disparos DESC
                     """, (f"%{termino}%", f"%{termino}%")).fetchall()
@@ -625,8 +674,13 @@ def _buscar_jugadores_sofascore(home: str, away: str, liga: str) -> list:
                 nombre = row_get(r, "jugador", "")
                 if not nombre:
                     continue
-                if nombre not in combinados:
-                    combinados[nombre] = {
+                player_id = int(row_get(r, "player_id", 0) or 0)
+                team_id = int(row_get(r, "team_id", 0) or 0)
+                key = f"pid:{player_id}:tid:{team_id}" if player_id > 0 else f"name:{normalizar_nombre(nombre)}"
+                if key not in combinados:
+                    combinados[key] = {
+                        "player_id": player_id,
+                        "team_id": team_id,
                         "jugador": nombre, "equipo": equipo_nombre,
                         "posicion": row_get(r, "posicion", "") or "",
                         "partidos": row_get(r, "partidos", 0),
@@ -636,12 +690,12 @@ def _buscar_jugadores_sofascore(home: str, away: str, liga: str) -> list:
                         "avg_amarillas": float(row_get(r, "avg_amarillas", 0) or 0),
                     }
                 else:
-                    p1, p2 = combinados[nombre]["partidos"], row_get(r, "partidos", 0)
+                    p1, p2 = combinados[key]["partidos"], row_get(r, "partidos", 0)
                     pt = p1 + p2
                     for campo in ["avg_disparos", "avg_arco", "avg_rating", "avg_amarillas"]:
-                        combinados[nombre][campo] = (
-                            combinados[nombre][campo] * p1 + float(row_get(r, campo, 0) or 0) * p2) / pt
-                    combinados[nombre]["partidos"] = pt
+                        combinados[key][campo] = (
+                            combinados[key][campo] * p1 + float(row_get(r, campo, 0) or 0) * p2) / pt
+                    combinados[key]["partidos"] = pt
 
             top = sorted(
                 combinados.values(),
@@ -655,6 +709,8 @@ def _buscar_jugadores_sofascore(home: str, away: str, liga: str) -> list:
             )[:8]
             for j in top:
                 jugadores_resultado.append({
+                    "player_id": int(j.get("player_id", 0) or 0),
+                    "team_id": int(j.get("team_id", 0) or 0),
                     "jugador": j["jugador"], "equipo": j["equipo"],
                     "partidos": int(j["partidos"]),
                     "avg_disparos": round(j["avg_disparos"], 2),
@@ -895,7 +951,32 @@ def _extraer_cuotas_reporte(reporte: str) -> dict:
                 nums = re.findall(r"@(\d+\.?\d*)", line)
                 if nums and "away_win" not in cuotas: cuotas["away_win"] = float(nums[0])
                 
-        elif "over/under" in mercado_actual:
+        elif (
+            ("goals over/under" in mercado_actual or "goal line" in mercado_actual)
+            and "first half" not in mercado_actual
+            and "second half" not in mercado_actual
+            and "1st half" not in mercado_actual
+            and "2nd half" not in mercado_actual
+            and "1.ª parte" not in mercado_actual
+            and "2.ª parte" not in mercado_actual
+            and "primera parte" not in mercado_actual
+            and "segunda parte" not in mercado_actual
+            and "corners" not in mercado_actual
+            and "corner" not in mercado_actual
+            and "cards" not in mercado_actual
+            and "card" not in mercado_actual
+            and "tarjet" not in mercado_actual
+            and "booking" not in mercado_actual
+            and "player" not in mercado_actual
+            and "jugador" not in mercado_actual
+            and "total - home" not in mercado_actual
+            and "total - away" not in mercado_actual
+            and "home team" not in mercado_actual
+            and "away team" not in mercado_actual
+            and "equipo local" not in mercado_actual
+            and "equipo visitante" not in mercado_actual
+            and "team total" not in mercado_actual
+        ):
             if "over" in lower and "@" in lower:
                 match = re.search(r"over\s+(\d+\.?\d*).*?@(\d+\.?\d*)", lower)
                 if match:
@@ -1098,6 +1179,22 @@ def _extraer_contexto_fotmob_reporte(reporte: str) -> str:
     return "\n".join(out[:18])
 
 
+def _buscar_linea_reporte(reporte: str, *claves: str) -> str:
+    contexto_fotmob = _extraer_contexto_fotmob_reporte(reporte or "")
+    fuentes = []
+    if contexto_fotmob:
+        fuentes.extend(contexto_fotmob.splitlines())
+    fuentes.extend((reporte or "").splitlines())
+    for raw in fuentes:
+        line = raw.strip()
+        if not line:
+            continue
+        low = line.lower()
+        if any(clave.lower() in low for clave in claves):
+            return line
+    return ""
+
+
 def _priorizar_jugadores_vigentes(jugadores_db: list, nombres_actuales: list) -> list:
     """
     Si el reporte ya trae plantilla/figuras actuales, prioriza esos nombres en el radar.
@@ -1221,6 +1318,264 @@ def _resolver_nombre_vigente(nombre_base: str, nombres_actuales: list) -> str:
     return mejor if mejor_score >= 3 else nombre_base
 
 
+def _formatear_nombre_prop_betplay(player_key: str) -> str:
+    txt = str(player_key or "").replace('"', "").replace("'", "").strip()
+    if not txt:
+        return ""
+    lowers = {"da", "de", "do", "dos", "das", "di", "del", "la", "las", "los"}
+    parts = []
+    for p in txt.split():
+        parts.append(p if p.lower() in lowers else p.capitalize())
+    return " ".join(parts)
+
+
+def _score_match_jugador_prop(prop_name: str, candidate_name: str) -> float:
+    prop_norm = _betplay_norm(prop_name)
+    cand_norm = normalizar_nombre(candidate_name)
+    if not prop_norm or not cand_norm:
+        return 0.0
+    if prop_norm == cand_norm:
+        return 10.0
+
+    prop_tokens = [t for t in prop_norm.split() if len(t) >= 3]
+    cand_tokens = [t for t in cand_norm.split() if len(t) >= 3]
+    if not prop_tokens or not cand_tokens:
+        return 0.0
+
+    comunes = len(set(prop_tokens) & set(cand_tokens))
+    ratio = SequenceMatcher(None, prop_norm, cand_norm).ratio()
+    same_last = prop_tokens[-1] == cand_tokens[-1]
+    same_first = prop_tokens[0] == cand_tokens[0]
+    same_initial = prop_tokens[0][0] == cand_tokens[0][0]
+    contains = prop_norm in cand_norm or cand_norm in prop_norm
+
+    # Regla clave: apellido solo no basta. Necesitamos 2 tokens comunes
+    # o una coincidencia muy fuerte del nombre completo.
+    if comunes >= 2:
+        score = 6.0 + comunes + ratio
+        if same_last:
+            score += 1.0
+        if same_first:
+            score += 0.5
+        return round(score, 4)
+
+    if same_last and contains:
+        return round(5.0 + ratio, 4)
+
+    if same_last and (same_first or same_initial) and ratio >= 0.72:
+        return round(4.5 + ratio, 4)
+
+    return 0.0
+
+
+def _extraer_nombres_por_equipo_reporte(reporte: str, home: str, away: str) -> dict:
+    home_names = []
+    away_names = []
+    home_norm = normalizar_nombre(home)
+    away_norm = normalizar_nombre(away)
+
+    def _append_many(bucket: list, raw_names):
+        for raw in raw_names:
+            name = str(raw or "").strip()
+            if len(name) >= 3:
+                bucket.append(name)
+
+    in_alineaciones = False
+    current_team = None
+
+    for raw in (reporte or "").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+
+        if "ALINEACIONES" in line:
+            in_alineaciones = True
+            continue
+        if in_alineaciones and "▬▬▬" in line:
+            in_alineaciones = False
+            continue
+        if in_alineaciones and ":" in line:
+            head, tail = line.split(":", 1)
+            head_norm = normalizar_nombre(head)
+            names = [x.strip() for x in tail.split(",") if x.strip()]
+            if home_norm in head_norm or _team_matches_strict(head, home):
+                _append_many(home_names, names)
+            elif away_norm in head_norm or _team_matches_strict(head, away):
+                _append_many(away_names, names)
+
+        if "JUGADORES CLAVE" in line:
+            current_team = None
+            if home_norm in normalizar_nombre(line) or _team_matches_strict(line, home):
+                current_team = home
+            elif away_norm in normalizar_nombre(line) or _team_matches_strict(line, away):
+                current_team = away
+            continue
+        if current_team and "▬▬▬" in line:
+            current_team = None
+            continue
+        if current_team:
+            match = re.match(r"^[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]*([A-Za-zÁÉÍÓÚÜÑáéíóúüñ][^:(]+?)(?:\s*\(|:)", line)
+            if match:
+                if current_team == home:
+                    home_names.append(match.group(1).strip())
+                else:
+                    away_names.append(match.group(1).strip())
+
+    def _dedupe(values: list) -> list:
+        out = []
+        seen = set()
+        for v in values:
+            key = normalizar_nombre(v)
+            if key and key not in seen:
+                seen.add(key)
+                out.append(v)
+        return out
+
+    return {home: _dedupe(home_names), away: _dedupe(away_names)}
+
+
+def _construir_props_betplay_por_equipo(
+    cuotas_api: dict,
+    cuotas_fuente: dict,
+    home: str,
+    away: str,
+    jugadores_db: list,
+    reporte: str,
+) -> dict:
+    props = {
+        home: {"shots": [], "cards": []},
+        away: {"shots": [], "cards": []},
+    }
+    names_by_team = _extraer_nombres_por_equipo_reporte(reporte, home, away)
+    stats_by_team = {home: [], away: []}
+
+    for j in jugadores_db or []:
+        team_name = str(j.get("equipo", "") or "")
+        if _team_matches_strict(team_name, home):
+            stats_by_team[home].append(j)
+            names_by_team[home].append(j.get("jugador", ""))
+        elif _team_matches_strict(team_name, away):
+            stats_by_team[away].append(j)
+            names_by_team[away].append(j.get("jugador", ""))
+
+    for team in (home, away):
+        deduped = []
+        seen = set()
+        for name in names_by_team[team]:
+            key = normalizar_nombre(name)
+            if key and key not in seen:
+                seen.add(key)
+                deduped.append(name)
+        names_by_team[team] = deduped
+
+    def _assign_team(player_key: str) -> tuple[str | None, str | None, float]:
+        best_team = None
+        best_name = None
+        best_score = 0.0
+        for team in (home, away):
+            for candidate in names_by_team[team]:
+                score = _score_match_jugador_prop(player_key, candidate)
+                if score > best_score:
+                    best_score = score
+                    best_team = team
+                    best_name = candidate
+        if best_score >= 3.0:
+            return best_team, best_name, best_score
+        return None, None, best_score
+
+    def _best_stats(team: str, player_key: str):
+        best = None
+        best_score = 0.0
+        for row in stats_by_team.get(team, []):
+            score = _score_match_jugador_prop(player_key, row.get("jugador", ""))
+            if score > best_score:
+                best = row
+                best_score = score
+        return best if best_score >= 3.0 else None
+
+    seen_shots = {home: set(), away: set()}
+    seen_cards = {home: set(), away: set()}
+
+    for key, cuota in (cuotas_api or {}).items():
+        if cuotas_fuente.get(key) != "betplay" or float(cuota or 0) < 1.01:
+            continue
+
+        if str(key).startswith("player_sot::"):
+            parts = str(key).split("::")
+            if len(parts) < 3:
+                continue
+            player_key = parts[1]
+            line_txt = parts[2]
+            if line_txt not in {"0.5", "1", "1.0"}:
+                continue
+            team, _, _ = _assign_team(player_key)
+            if not team:
+                continue
+            stats = _best_stats(team, player_key)
+            dedup_key = int(stats.get("player_id", 0) or 0) if stats else player_key
+            if dedup_key in seen_shots[team]:
+                continue
+            seen_shots[team].add(dedup_key)
+            avg = float(stats.get("avg_arco", 0) or 0) if stats else 0.0
+            prob = probabilidades_jugador(avg, "disparos_arco").get("over_05", 0) if avg > 0 else 0.0
+            props[team]["shots"].append({
+                "player_id": int(stats.get("player_id", 0) or 0) if stats else 0,
+                "team_id": int(stats.get("team_id", 0) or 0) if stats else 0,
+                "nombre": stats.get("jugador") if stats else _formatear_nombre_prop_betplay(player_key),
+                "cuota": round(float(cuota), 2),
+                "linea": "+0.5 al arco",
+                "avg": round(avg, 2),
+                "prob": round(prob, 1),
+            })
+
+        elif str(key).startswith("player_card::"):
+            parts = str(key).split("::")
+            if len(parts) < 2:
+                continue
+            player_key = parts[1]
+            team, _, _ = _assign_team(player_key)
+            if not team:
+                continue
+            stats = _best_stats(team, player_key)
+            dedup_key = int(stats.get("player_id", 0) or 0) if stats else player_key
+            if dedup_key in seen_cards[team]:
+                continue
+            seen_cards[team].add(dedup_key)
+            avg = float(stats.get("avg_amarillas", 0) or 0) if stats else 0.0
+            prob = probabilidades_jugador(avg, "tarjetas").get("over_05", 0) if avg > 0 else 0.0
+            props[team]["cards"].append({
+                "player_id": int(stats.get("player_id", 0) or 0) if stats else 0,
+                "team_id": int(stats.get("team_id", 0) or 0) if stats else 0,
+                "nombre": stats.get("jugador") if stats else _formatear_nombre_prop_betplay(player_key),
+                "cuota": round(float(cuota), 2),
+                "linea": "tarjeta",
+                "avg": round(avg, 2),
+                "prob": round(prob, 1),
+            })
+
+    for team in (home, away):
+        props[team]["shots"].sort(
+            key=lambda x: (
+                1 if x.get("prob", 0) > 0 else 0,
+                float(x.get("prob", 0) or 0),
+                float(x.get("avg", 0) or 0),
+                -float(x.get("cuota", 0) or 0),
+            ),
+            reverse=True,
+        )
+        props[team]["cards"].sort(
+            key=lambda x: (
+                1 if x.get("prob", 0) > 0 else 0,
+                float(x.get("prob", 0) or 0),
+                float(x.get("avg", 0) or 0),
+                -float(x.get("cuota", 0) or 0),
+            ),
+            reverse=True,
+        )
+
+    return props
+
+
 def _mercado_apto_combinada(m: dict) -> bool:
     tipo = str(m.get("tipo", ""))
     nombre = str(m.get("nombre", ""))
@@ -1325,6 +1680,12 @@ def calcular_mercados_con_valor(reporte: str, modo: str = "grinding") -> dict:
             f"[PREMATCH][DEBUG] {datos['home_name']} vs {datos['away_name']} | liga={datos['liga']} | "
             f"betplay_keys={n_betplay} player_sot={n_player_sot} player_card={n_player_card}"
         )
+        for clave_dbg in ("over_1.5", "under_3.5", "btts_yes"):
+            if clave_dbg in cuotas_api:
+                print(
+                    f"[PREMATCH][DEBUG] cuota {clave_dbg}={cuotas_api.get(clave_dbg)} "
+                    f"fuente={cuotas_fuente.get(clave_dbg, 'desconocida')}"
+                )
 
     ss_home = _buscar_stats_equipo_sofascore(datos["home_name"])
     ss_away = _buscar_stats_equipo_sofascore(datos["away_name"])
@@ -1531,10 +1892,35 @@ def calcular_mercados_con_valor(reporte: str, modo: str = "grinding") -> dict:
 
     # ═══ JUGADORES DB ═══
     jugadores_db = _buscar_jugadores_sofascore(datos["home_name"], datos["away_name"], datos["liga"])
+    jugadores_db_base = list(jugadores_db)
     jugadores_db = _priorizar_jugadores_vigentes(jugadores_db, nombres_vigentes)
     jugadores_db = _filtrar_jugadores_vigentes_estricto(jugadores_db, nombres_vigentes)
     tend_05 = tendencias.get("Jugador +0.5 Disparos Arco", {})
     tend_15 = tendencias.get("Jugador +1.5 Disparos Arco", {})
+
+    def _cuota_jugador_directa(nombre_jugador: str, threshold: str | None = None, card: bool = False) -> float:
+        for key in _player_key_candidates(nombre_jugador, threshold, card):
+            c = cuotas_api.get(key, 0)
+            if c >= 1.01 and cuotas_fuente.get(key) == "betplay":
+                return round(c, 2)
+        nombre_norm = _betplay_norm(nombre_jugador)
+        toks = [t for t in nombre_norm.split() if len(t) >= 4]
+        if not toks:
+            return 0
+        prefix = "player_card::" if card else "player_sot::"
+        for key, c in cuotas_api.items():
+            if cuotas_fuente.get(key) != "betplay" or c < 1.01 or not str(key).startswith(prefix):
+                continue
+            parts = str(key).split("::")
+            if card:
+                player_part = parts[1] if len(parts) >= 2 else ""
+            else:
+                if threshold is not None and len(parts) >= 3 and parts[2] not in {threshold, "1", "1.0", "2", "2.0", "3", "3.0"}:
+                    continue
+                player_part = parts[1] if len(parts) >= 3 else ""
+            if toks[-1] in player_part and any(tok in player_part for tok in toks[:-1]):
+                return round(c, 2)
+        return 0
 
     for j in jugadores_db[:10]:
         avg_arco = float(j.get("avg_arco", 0) or 0)
@@ -1653,7 +2039,7 @@ def calcular_mercados_con_valor(reporte: str, modo: str = "grinding") -> dict:
             
     mercados = mercados_diversos
     radar = []
-    for j in jugadores_db[:8]:
+    for j in jugadores_db:
         if j["partidos"] < MIN_MUESTRA_JUGADOR_PREMATCH:
             continue
         prob_arco = probabilidades_jugador(j.get("avg_arco", 0), "disparos_arco").get("over_05", 0) if j.get("avg_arco", 0) > 0 else 0
@@ -1668,6 +2054,8 @@ def calcular_mercados_con_valor(reporte: str, modo: str = "grinding") -> dict:
             "partidos": j["partidos"],
             "prob_arco": round(prob_arco, 1),
             "prob_amar": round(prob_amar, 1),
+            "cuota_arco": _cuota_jugador_directa(_resolver_nombre_vigente(j["jugador"], nombres_vigentes), "0.5"),
+            "cuota_amar": _cuota_jugador_directa(_resolver_nombre_vigente(j["jugador"], nombres_vigentes), card=True),
             "score_radar": max(prob_arco, prob_amar),
         })
     radar.sort(key=lambda x: (x["score_radar"], x["partidos"]), reverse=True)
@@ -1675,13 +2063,24 @@ def calcular_mercados_con_valor(reporte: str, modo: str = "grinding") -> dict:
     for m in mercados:
         m.pop("_score_principal", None)
 
+    props_partido = _construir_props_betplay_por_equipo(
+        cuotas_api,
+        cuotas_fuente,
+        datos["home_name"],
+        datos["away_name"],
+        jugadores_db_base,
+        reporte,
+    )
+
     return {
         "mercados": mercados, "radar": radar,
         "home_xg": home_xg, "away_xg": away_xg,
         "home_name": datos["home_name"], "away_name": datos["away_name"],
         "liga": datos["liga"], "hora": datos["hora"],
         "goles": goles, "corners": corners, "tarjetas": tarjetas,
+        "props_partido": props_partido,
         "_jugadores_db": jugadores_db,
+        "_jugadores_db_base": jugadores_db_base,
         "_ss_home": ss_home, "_ss_away": ss_away,
     }
 
@@ -1777,7 +2176,103 @@ def _construir_bloque_db(jugadores_db: list, ss_home: dict, ss_away: dict,
     return bloque
 
 
-def _resumen_perfiles_partido(reporte_sportmonks: str) -> tuple[str, dict]:
+def _analisis_fallback_local(
+    home: str,
+    away: str,
+    liga: str,
+    hora: str,
+    reporte: str,
+    mercados: list,
+    radar: list,
+    home_xg: float,
+    away_xg: float,
+    corners: dict,
+    tarjetas: dict,
+    en_vivo: bool = False,
+    marcador_linea: str = "",
+) -> str:
+    estado = "EN VIVO" if en_vivo else "🕐 Sin empezar"
+    titulo = f"⚽ {home} {marcador_linea} {away}".strip() if en_vivo else f"⚽ {home} vs {away}"
+    liga_linea = f"🏆 {liga}"
+    if hora and not en_vivo:
+        liga_linea += f" | {hora}"
+    liga_linea += f" | {estado}"
+
+    forma_home = _buscar_linea_reporte(reporte, f"{home} forma:")
+    forma_away = _buscar_linea_reporte(reporte, f"{away} forma:")
+    h2h = _buscar_linea_reporte(reporte, "h2h:", "últimos cruces:")
+    bajas = _buscar_linea_reporte(reporte, "fotmob bajas:", "bajas fotmob:", "bajas:")
+    liga_base = str(liga or "").split("|")[0].strip()
+    liga_linea = f"ðŸ† {liga_base or liga}"
+    if hora and not en_vivo:
+        liga_linea += f" | {hora}"
+    if estado.lower() not in liga_linea.lower():
+        liga_linea += f" | {estado}"
+
+    lectura = [
+        forma_home or f"{home}: xG {home_xg:.2f} | corners esp. {corners.get('total_expected', 0)}",
+        forma_away or f"{away}: xG {away_xg:.2f} | tarjetas esp. {tarjetas.get('total_expected', 0)}",
+        h2h or "H2H: sin dato corto util en el reporte.",
+        bajas or "Bajas: sin bajas clave confirmadas en el reporte.",
+    ]
+
+    if mercados:
+        principal = mercados[0]
+        principal_txt = (
+            f"{principal['tipo']} {principal['nombre']} @{principal['cuota']}\n"
+            f"📊 {principal['prob_poisson']}% modelo vs {cuota_a_probabilidad(principal['cuota'])}% implícito | valor +{principal['valor']}%"
+        )
+        decision = f"Pick principal: {principal['nombre']}."
+    else:
+        principal_txt = "❌ Sin mercados con valor hoy. No apuestes."
+        decision = "Sin ventaja matemática clara en los mercados disponibles."
+
+    alt_lines = []
+    for i, m in enumerate(mercados[1:3], start=1):
+        if float(m.get("cuota", 0) or 0) < 1.35:
+            continue
+        alt_lines.append(f"{i}. {m['tipo']} {m['nombre']} @{m['cuota']} — {m['prob_poisson']}% | +{m['valor']}%")
+    alt_txt = "\n".join(alt_lines) if alt_lines else "Sin alternativos con valor."
+
+    radar_lines = []
+    for r in radar[:3]:
+        partes = []
+        if r.get("avg_arco", 0) > 0:
+            partes.append(f"{r['avg_arco']:.1f} al arco/p")
+        if r.get("prob_arco", 0) > 0:
+            partes.append(f"{r['prob_arco']}% +0.5 al arco")
+        if r.get("avg_amarillas", 0) > 0:
+            partes.append(f"{r['avg_amarillas']:.2f} amarillas/p")
+        if partes:
+            radar_lines.append(f"👤 {r['nombre']} | " + " | ".join(partes))
+    radar_txt = "\n".join(radar_lines) if radar_lines else "Sin señal útil de jugadores para este partido."
+
+    return (
+        f"{titulo}\n"
+        f"{liga_linea}\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"📋 LECTURA DEL PARTIDO\n"
+        f"{lectura[0]}\n"
+        f"{lectura[1]}\n"
+        f"{lectura[2]}\n"
+        f"{lectura[3]}\n\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"📈 MERCADOS CON MEJOR ENCAJE\n"
+        f"{principal_txt}\n\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"📌 OTRAS LECTURAS\n"
+        f"{alt_txt}\n\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"👀 RADAR DE JUGADORES\n"
+        f"{radar_txt}\n\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"🧠 DECISION\n"
+        f"{decision}\n"
+        f"⚠️ Verificar cuotas en Betplay."
+    )
+
+
+def _resumen_perfiles_partido_legacy(reporte_sportmonks: str) -> tuple[str, dict]:
     perfiles = [
         ("conservador", "🛡️ Conservador"),
         ("balanceado", "⚖️ Balanceado"),
@@ -1833,9 +2328,277 @@ def _resumen_perfiles_partido(reporte_sportmonks: str) -> tuple[str, dict]:
     return "\n".join(lineas), picks
 
 
+def _analisis_fallback_local_v2(
+    home: str,
+    away: str,
+    liga: str,
+    hora: str,
+    reporte: str,
+    mercados: list,
+    radar: list,
+    home_xg: float,
+    away_xg: float,
+    corners: dict,
+    tarjetas: dict,
+    en_vivo: bool = False,
+    marcador_linea: str = "",
+) -> str:
+    estado = "EN VIVO" if en_vivo else "🕐 Sin empezar"
+    titulo = f"⚽ {home} {marcador_linea} {away}".strip() if en_vivo else f"⚽ {home} vs {away}"
+
+    liga_base = str(liga or "").split("|")[0].strip()
+    liga_linea = f"🏆 {liga_base or liga}"
+    if hora and not en_vivo:
+        liga_linea += f" | {hora}"
+    if estado.lower() not in liga_linea.lower():
+        liga_linea += f" | {estado}"
+
+    forma_home = _buscar_linea_reporte(reporte, f"{home} forma:")
+    forma_away = _buscar_linea_reporte(reporte, f"{away} forma:")
+    h2h = _buscar_linea_reporte(reporte, "h2h:", "últimos cruces:")
+    bajas = _buscar_linea_reporte(reporte, "fotmob bajas:", "bajas fotmob:", "bajas:")
+
+    lectura = [
+        forma_home or f"{home}: xG {home_xg:.2f} | corners esp. {corners.get('total_expected', 0)}",
+        forma_away or f"{away}: xG {away_xg:.2f} | tarjetas esp. {tarjetas.get('total_expected', 0)}",
+        h2h or "H2H: sin dato corto util en el reporte.",
+        bajas or "Bajas: sin bajas clave confirmadas en el reporte.",
+    ]
+
+    mercados_fuertes_base = [m for m in mercados[:8] if float(m.get("cuota", 0) or 0) >= 1.35]
+    mercados_fuertes = []
+    familias_vistas = set()
+    for m in mercados_fuertes_base:
+        nombre_m = str(m.get("nombre", ""))
+        if "Corners" in nombre_m:
+            familia = "corners_over" if "Mas de" in nombre_m else "corners_under"
+        elif "Goles" in nombre_m:
+            familia = "goles_over" if "Mas de" in nombre_m else "goles_under"
+        elif "Ambos Anotan" in nombre_m:
+            familia = "btts"
+        else:
+            familia = nombre_m
+        if familia in familias_vistas:
+            continue
+        familias_vistas.add(familia)
+        mercados_fuertes.append(m)
+        if len(mercados_fuertes) >= 3:
+            break
+    if mercados_fuertes:
+        principal = mercados_fuertes[0]
+        mercado_lines = []
+        for idx, m in enumerate(mercados_fuertes[:3], start=1):
+            prefijo = "🔥" if idx == 1 else f"{idx}."
+            mercado_lines.append(
+                f"{prefijo} {m['tipo']} {m['nombre']} @{m['cuota']}\n"
+                f"📊 {m['prob_poisson']}% modelo vs {cuota_a_probabilidad(m['cuota'])}% implícito | valor +{m['valor']}%"
+            )
+        principal_txt = "\n".join(mercado_lines)
+        decision = f"Pick principal: {principal['nombre']}."
+    else:
+        principal_txt = "❌ Sin mercados con valor hoy. No apuestes."
+        decision = "Sin ventaja matemática clara en los mercados disponibles."
+
+    home_norm = normalizar_nombre(home)
+    away_norm = normalizar_nombre(away)
+    tiros_home, tiros_away = [], []
+    lenadores_home, lenadores_away = [], []
+
+    for r in radar:
+        equipo_r = normalizar_nombre(r.get("equipo", ""))
+        if equipo_r == home_norm:
+            if r.get("avg_arco", 0) > 0 and r.get("prob_arco", 0) >= 42.0 and float(r.get("cuota_arco", 0) or 0) >= 1.01:
+                tiros_home.append(f"- 🔫 {r['nombre']} +0.5 al arco @{r['cuota_arco']}\n  📊 {r['prob_arco']}% modelo | promedio {r['avg_arco']:.1f} al arco/p")
+            if r.get("avg_amarillas", 0) > 0 and r.get("prob_amar", 0) >= 32.0 and float(r.get("cuota_amar", 0) or 0) >= 1.01:
+                lenadores_home.append(f"- 🟨 {r['nombre']} tarjeta @{r['cuota_amar']}\n  📊 {r['prob_amar']}% modelo | promedio {r['avg_amarillas']:.2f} amarillas/p")
+        elif equipo_r == away_norm:
+            if r.get("avg_arco", 0) > 0 and r.get("prob_arco", 0) >= 42.0 and float(r.get("cuota_arco", 0) or 0) >= 1.01:
+                tiros_away.append(f"- 🔫 {r['nombre']} +0.5 al arco @{r['cuota_arco']}\n  📊 {r['prob_arco']}% modelo | promedio {r['avg_arco']:.1f} al arco/p")
+            if r.get("avg_amarillas", 0) > 0 and r.get("prob_amar", 0) >= 32.0 and float(r.get("cuota_amar", 0) or 0) >= 1.01:
+                lenadores_away.append(f"- 🟨 {r['nombre']} tarjeta @{r['cuota_amar']}\n  📊 {r['prob_amar']}% modelo | promedio {r['avg_amarillas']:.2f} amarillas/p")
+
+    tiros_home = tiros_home[:2]
+    tiros_away = tiros_away[:2]
+
+    while len(tiros_home) < 2:
+        tiros_home.append("- 🔫 Sin prop con cuota")
+    while len(tiros_away) < 2:
+        tiros_away.append("- 🔫 Sin prop con cuota")
+
+    tarjeta_home = lenadores_home[0] if lenadores_home else "- 🟨 Sin tarjeta con cuota"
+    tarjeta_away = lenadores_away[0] if lenadores_away else "- 🟨 Sin tarjeta con cuota"
+
+    disparos_txt = (
+        f"{home}:\n"
+        + "\n".join(tiros_home)
+        + "\n"
+        + tarjeta_home
+        + f"\n\n{away}:\n"
+        + "\n".join(tiros_away)
+        + "\n"
+        + tarjeta_away
+    )
+
+    return (
+        f"{titulo}\n"
+        f"{liga_linea}\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"📋 LECTURA DEL PARTIDO\n"
+        f"{lectura[0]}\n"
+        f"{lectura[1]}\n"
+        f"{lectura[2]}\n"
+        f"{lectura[3]}\n\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"📈 MERCADOS CON MEJOR ENCAJE\n"
+        f"{principal_txt}\n\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"🎯 DISPAROS Y TARJETAS\n"
+        f"{disparos_txt}\n\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"🧠 DECISION\n"
+        f"{decision}\n"
+        f"⚠️ Verificar cuotas en Betplay."
+    )
+
+
 # ═══════════════════════════════════════════
 # ANALIZAR PARTIDO — Poisson + Claude con DB
 # ═══════════════════════════════════════════
+
+def _analisis_fallback_local_v3(
+    home: str,
+    away: str,
+    liga: str,
+    hora: str,
+    reporte: str,
+    mercados: list,
+    radar: list,
+    props_partido: dict,
+    home_xg: float,
+    away_xg: float,
+    corners: dict,
+    tarjetas: dict,
+    en_vivo: bool = False,
+    marcador_linea: str = "",
+) -> str:
+    estado = "EN VIVO" if en_vivo else "🕐 Sin empezar"
+    titulo = f"⚽ {home} {marcador_linea} {away}".strip() if en_vivo else f"⚽ {home} vs {away}"
+
+    liga_base = str(liga or "").split("|")[0].strip()
+    liga_linea = f"🏆 {liga_base or liga}"
+    if hora and not en_vivo:
+        liga_linea += f" | {hora}"
+    if estado.lower() not in liga_linea.lower():
+        liga_linea += f" | {estado}"
+
+    forma_home = _buscar_linea_reporte(reporte, f"{home} forma:")
+    forma_away = _buscar_linea_reporte(reporte, f"{away} forma:")
+    h2h = _buscar_linea_reporte(reporte, "h2h:", "últimos cruces:")
+    bajas = _buscar_linea_reporte(reporte, "fotmob bajas:", "bajas fotmob:", "bajas:")
+
+    lectura = [
+        forma_home or f"{home}: xG {home_xg:.2f} | corners esp. {corners.get('total_expected', 0)}",
+        forma_away or f"{away}: xG {away_xg:.2f} | tarjetas esp. {tarjetas.get('total_expected', 0)}",
+        h2h or "H2H: sin dato corto util en el reporte.",
+        bajas or "Bajas: sin bajas clave confirmadas en el reporte.",
+    ]
+
+    mercados_fuertes_base = [m for m in mercados[:8] if float(m.get("cuota", 0) or 0) >= 1.35]
+    mercados_fuertes = []
+    familias_vistas = set()
+    for m in mercados_fuertes_base:
+        nombre_m = str(m.get("nombre", ""))
+        if "Corners" in nombre_m:
+            familia = "corners_over" if "Mas de" in nombre_m else "corners_under"
+        elif "Goles" in nombre_m:
+            familia = "goles_over" if "Mas de" in nombre_m else "goles_under"
+        elif "Ambos Anotan" in nombre_m:
+            familia = "btts"
+        else:
+            familia = nombre_m
+        if familia in familias_vistas:
+            continue
+        familias_vistas.add(familia)
+        mercados_fuertes.append(m)
+        if len(mercados_fuertes) >= 3:
+            break
+
+    if mercados_fuertes:
+        principal = mercados_fuertes[0]
+        mercado_lines = [
+            f"🔥 {principal['tipo']} {principal['nombre']} @{principal['cuota']}\n"
+            f"📊 {principal['prob_poisson']}% modelo vs {cuota_a_probabilidad(principal['cuota'])}% implícito | valor +{principal['valor']}%"
+        ]
+        for idx, m in enumerate(mercados_fuertes[1:3], start=1):
+            mercado_lines.append(
+                f"{idx}. {m['tipo']} {m['nombre']} @{m['cuota']}\n"
+                f"📊 {m['prob_poisson']}% modelo vs {cuota_a_probabilidad(m['cuota'])}% implícito | valor +{m['valor']}%"
+            )
+        principal_txt = "\n".join(mercado_lines)
+        decision = f"Pick principal: {principal['nombre']}."
+    else:
+        principal_txt = "❌ Sin mercados con valor hoy. No apuestes."
+        decision = "Sin ventaja matemática clara en los mercados disponibles."
+
+    props_home = ((props_partido or {}).get(home) or {})
+    props_away = ((props_partido or {}).get(away) or {})
+
+    def _render_shot(item: dict) -> str:
+        head = f"- 🔫 {item['nombre']} {item['linea']} @{item['cuota']}"
+        if float(item.get("prob", 0) or 0) > 0 and float(item.get("avg", 0) or 0) > 0:
+            return head + f"\n  📊 {item['prob']}% modelo | promedio {item['avg']:.1f} al arco/p"
+        return head + "\n  📊 Cuota real BetPlay | sin promedio DB actual"
+
+    def _render_card(item: dict) -> str:
+        head = f"- 🟨 {item['nombre']} {item['linea']} @{item['cuota']}"
+        if float(item.get("prob", 0) or 0) > 0 and float(item.get("avg", 0) or 0) > 0:
+            return head + f"\n  📊 {item['prob']}% modelo | promedio {item['avg']:.2f} amarillas/p"
+        return head + "\n  📊 Cuota real BetPlay | sin promedio DB actual"
+
+    tiros_home = [_render_shot(x) for x in (props_home.get("shots") or [])[:2]]
+    tiros_away = [_render_shot(x) for x in (props_away.get("shots") or [])[:2]]
+    while len(tiros_home) < 2:
+        tiros_home.append("- 🔫 Sin prop con cuota")
+    while len(tiros_away) < 2:
+        tiros_away.append("- 🔫 Sin prop con cuota")
+
+    cards_home = props_home.get("cards") or []
+    cards_away = props_away.get("cards") or []
+    tarjeta_home = _render_card(cards_home[0]) if cards_home else "- 🟨 Sin tarjeta con cuota"
+    tarjeta_away = _render_card(cards_away[0]) if cards_away else "- 🟨 Sin tarjeta con cuota"
+
+    disparos_txt = (
+        f"{home}:\n"
+        + "\n".join(tiros_home)
+        + "\n"
+        + tarjeta_home
+        + f"\n\n{away}:\n"
+        + "\n".join(tiros_away)
+        + "\n"
+        + tarjeta_away
+    )
+
+    return (
+        f"{titulo}\n"
+        f"{liga_linea}\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"📋 LECTURA DEL PARTIDO\n"
+        f"{lectura[0]}\n"
+        f"{lectura[1]}\n"
+        f"{lectura[2]}\n"
+        f"{lectura[3]}\n\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"📈 MERCADOS CON MEJOR ENCAJE\n"
+        f"{principal_txt}\n\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"🎯 DISPAROS Y TARJETAS\n"
+        f"{disparos_txt}\n\n"
+        f"━━━━━━━━━━━━━━━━━━\n"
+        f"🧠 DECISION\n"
+        f"{decision}\n"
+        f"⚠️ Verificar cuotas en Betplay."
+    )
+
 
 def analizar_partido(reporte_sportmonks: str, reto: dict = None,
                      mercados_previos: list = None, modo: str = "grinding",
@@ -1850,6 +2613,7 @@ def analizar_partido(reporte_sportmonks: str, reto: dict = None,
     goles = resultado["goles"]
     corners = resultado["corners"]
     tarjetas = resultado["tarjetas"]
+    props_partido = resultado.get("props_partido", {})
     jugadores_db = resultado["_jugadores_db"]
     ss_home = resultado["_ss_home"]
     ss_away = resultado["_ss_away"]
@@ -2048,7 +2812,25 @@ REGLAS:
 - En RADAR DE JUGADORES conserva el nombre COMPLETO exacto de cada jugador. No lo abrevies a inicial + apellido.
 - CERO cálculos visibles. CERO fórmulas. Todo en español."""
 
-    return _llamar_claude(prompt, max_tokens=1500)
+    respuesta = _llamar_claude(prompt, max_tokens=1500)
+    if isinstance(respuesta, str) and respuesta.startswith("Error"):
+        return _analisis_fallback_local_v3(
+            home=home,
+            away=away,
+            liga=liga,
+            hora=hora,
+            reporte=reporte_sportmonks,
+            mercados=mercados,
+            radar=radar,
+            props_partido=props_partido,
+            home_xg=resultado["home_xg"],
+            away_xg=resultado["away_xg"],
+            corners=corners,
+            tarjetas=tarjetas,
+            en_vivo=en_vivo,
+            marcador_linea=marcador_linea,
+        )
+    return respuesta
 
 
 # ═══════════════════════════════════════════
